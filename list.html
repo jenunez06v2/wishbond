@@ -142,14 +142,18 @@
   // ENVIRONMENTS: where to look, in order. TestFlight and App Store builds
   //   publish to production; builds run from Xcode publish to development.
   //   List IDs are random, so trying both is safe and one page serves both.
-  // API_TOKEN: create in CloudKit Console → the container → Tokens & Keys →
-  //   API Tokens (sign-in: none; allowed origins: this site). It only grants
-  //   what the public database's "World" role allows: reading. It ships in
-  //   this page by design; the allowed-origin setting is what limits it.
+  // API_TOKENS: one per environment, from CloudKit Console → the container →
+  //   (environment) → Tokens & Keys → API Tokens, named "WishBond web list
+  //   viewer", allowed origin jenunez06v2.github.io only. They grant only
+  //   what the public database's "World" role allows: reading. They ship in
+  //   this page by design; the allowed-origin setting is what limits them.
   // APP_STORE_URL: same as AppLinks.appStoreURL in the app.
   const CONTAINER = "iCloud.jnunez.Gift-It-2026";
   const ENVIRONMENTS = ["production", "development"];
-  const API_TOKEN = "REPLACE_WITH_CLOUDKIT_API_TOKEN";
+  const API_TOKENS = {
+    production: "098ed62ee339dc51ab4ce7c2f04739508279a82e6fabdea98641049ad236f08f",
+    development: "2777678c7d148d75658fd5bc0bf8b56221ddea3252464ba581f63fd50559173c",
+  };
   const APP_STORE_URL = "https://apps.apple.com";
 
   // Mirrors WishCategory in the app (Models.swift), in display order.
@@ -253,7 +257,7 @@
 
   async function lookup(environment, id) {
     const endpoint = `https://api.apple-cloudkit.com/database/1/${encodeURIComponent(CONTAINER)}`
-      + `/${environment}/public/records/lookup?ckAPIToken=${encodeURIComponent(API_TOKEN)}`;
+      + `/${environment}/public/records/lookup?ckAPIToken=${encodeURIComponent(API_TOKENS[environment])}`;
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
