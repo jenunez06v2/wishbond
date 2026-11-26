@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Lists are private to whoever holds the link: keep them out of search
+     engines and don't leak the page URL to the stores items link to. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>WishBond — Wish List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --card: #F0F8FE;
+    --card-edge: #E0F2FE;
+    --brand: #0284C7;
+    --warm: #F59E0B;
+    --heading: #06243D;
+    --ink: #1B2A38;
+    --muted: #5C7286;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #06243D;
+      --card: #0B3A5E;
+      --card-edge: #0F4670;
+      --brand: #38BDF8;
+      --warm: #FBBF24;
+      --heading: #E0F2FE;
+      --ink: #E6EEF5;
+      --muted: #9DB2C4;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding: 2rem 1rem 3rem;
+  }
+  main { max-width: 36rem; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 1.8rem; }
+  .avatar {
+    width: 112px; height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--card-edge);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--brand); font-size: 2.6rem; font-weight: 600;
+    box-shadow: 0 2px 12px rgba(2, 132, 199, .18);
+  }
+  h1 { color: var(--heading); font-size: 1.8rem; font-weight: 700; margin-top: .7rem; }
+  .birthday { color: var(--muted); font-size: .95rem; margin-top: .2rem; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--card-edge);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+  h2 {
+    color: var(--heading);
+    font-size: 1.05rem; font-weight: 600;
+    display: flex; align-items: center; gap: .45rem;
+    margin-bottom: .5rem;
+  }
+  h2 .icon { color: var(--brand); }
+  h2 .icon.warm { color: var(--warm); }
+  h2 .icon.muted { color: var(--muted); }
+  ul { list-style: none; }
+  li { padding: .55rem 0; border-top: 1px solid var(--card-edge); }
+  li:first-child { border-top: none; padding-top: .1rem; }
+  .item-title { font-weight: 500; }
+  .item-link { display: block; font-size: .85rem; color: var(--brand); text-decoration: none; overflow-wrap: anywhere; }
+  .item-link:hover { text-decoration: underline; }
+  .notes { white-space: pre-wrap; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; }
+  dt { color: var(--muted); font-size: .9rem; }
+  dd { white-space: pre-wrap; }
+  .empty, .status { color: var(--muted); text-align: center; }
+  .status { padding: 3rem 0; }
+  .cta {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--card-edge);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  .cta a {
+    display: inline-block;
+    margin-top: .6rem;
+    background: var(--brand);
+    color: #FFFFFF;
+    font-weight: 600;
+    text-decoration: none;
+    padding: .6rem 1.3rem;
+    border-radius: 999px;
+  }
+  @media (prefers-color-scheme: dark) { .cta a { color: #06243D; } }
+  .fine { margin-top: 1rem; font-size: .8rem; }
+  .fine a { color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="status" id="status">Loading the wish list…</p>
+
+  <div id="list" hidden>
+    <header>
+      <img class="avatar" id="photo" alt="" hidden>
+      <div class="avatar" id="initial" aria-hidden="true" hidden></div>
+      <h1 id="name"></h1>
+      <p class="birthday" id="birthday" hidden></p>
+    </header>
+    <div id="categories"></div>
+    <section id="notes-card" hidden>
+      <h2><span class="icon" aria-hidden="true">✎</span> Notes</h2>
+      <p class="notes" id="notes"></p>
+    </section>
+    <section id="details-card" hidden>
+      <h2><span class="icon" aria-hidden="true">✦</span> More details</h2>
+      <dl id="details"></dl>
+    </section>
+  </div>
+
+  <div class="cta">
+    Make your own wish list so friends always know what to gift you.<br>
+    <a id="app-store" href="#">Get WishBond for iPhone</a>
+    <p class="fine"><a href="privacy.html">Privacy Policy</a></p>
+  </div>
+</main>
+
+<script>
+  // ---- Configuration -------------------------------------------------------
+  // CONTAINER: the app's CloudKit container.
+  // ENVIRONMENTS: where to look, in order. TestFlight and App Store builds
+  //   publish to production; builds run from Xcode publish to development.
+  //   List IDs are random, so trying both is safe and one page serves both.
+  // API_TOKEN: create in CloudKit Console → the container → Tokens & Keys →
+  //   API Tokens (sign-in: none; allowed origins: this site). It only grants
+  //   what the public database's "World" role allows: reading. It ships in
+  //   this page by design; the allowed-origin setting is what limits it.
+  // APP_STORE_URL: same as AppLinks.appStoreURL in the app.
+  const CONTAINER = "iCloud.jnunez.Gift-It-2026";
+  const ENVIRONMENTS = ["production", "development"];
+  const API_TOKEN = "REPLACE_WITH_CLOUDKIT_API_TOKEN";
+  const APP_STORE_URL = "https://apps.apple.com";
+
+  // Mirrors WishCategory in the app (Models.swift), in display order.
+  const CATEGORIES = [
+    { raw: 0, title: "Would Love", icon: "♥", tone: "warm" },
+    { raw: 1, title: "Would Like", icon: "👍", tone: "" },
+    { raw: 2, title: "Don't Really Need", icon: "👎", tone: "muted" },
+  ];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                  "August", "September", "October", "November", "December"];
+
+  const $ = (id) => document.getElementById(id);
+  document.getElementById("app-store").href = APP_STORE_URL;
+
+  function showStatus(message) {
+    $("status").textContent = message;
+    $("status").hidden = false;
+    $("list").hidden = true;
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;   // never innerHTML: list text is user data
+    return node;
+  }
+
+  function safeLink(raw) {
+    try {
+      const url = new URL(raw);
+      return url.protocol === "https:" || url.protocol === "http:" ? url : null;
+    } catch { return null; }
+  }
+
+  function render(list, photoURL) {
+    document.title = `${list.name}'s Wish List — WishBond`;
+    $("name").textContent = `${list.name}'s Wish List`;
+
+    if (photoURL) {
+      $("photo").src = photoURL;
+      $("photo").alt = list.name;
+      $("photo").hidden = false;
+    } else {
+      $("initial").textContent = (list.name || "?").trim().charAt(0).toUpperCase();
+      $("initial").hidden = false;
+    }
+
+    const match = /^(\d{2})-(\d{2})$/.exec(list.birthday || "");
+    if (match) {
+      $("birthday").textContent = `Birthday: ${MONTHS[Number(match[1]) - 1]} ${Number(match[2])}`;
+      $("birthday").hidden = false;
+    }
+
+    const items = Array.isArray(list.items) ? list.items : [];
+    const categories = $("categories");
+    for (const category of CATEGORIES) {
+      const inCategory = items.filter((item) => item.category === category.raw);
+      if (inCategory.length === 0) continue;
+      const card = el("section");
+      const heading = el("h2");
+      heading.append(el("span", `icon ${category.tone}`, category.icon), ` ${category.title}`);
+      heading.firstChild.setAttribute("aria-hidden", "true");
+      card.append(heading);
+      const ul = el("ul");
+      for (const item of inCategory) {
+        const li = el("li");
+        li.append(el("span", "item-title", item.title));
+        const url = item.link && safeLink(item.link);
+        if (url) {
+          const a = el("a", "item-link", url.hostname.replace(/^www\./, ""));
+          a.href = url.href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer nofollow";
+          li.append(a);
+        }
+        ul.append(li);
+      }
+      card.append(ul);
+      categories.append(card);
+    }
+    if (items.length === 0) {
+      categories.append(el("p", "empty", "No wishes on this list yet."));
+    }
+
+    if (list.notes) {
+      $("notes").textContent = list.notes;
+      $("notes-card").hidden = false;
+    }
+
+    const details = Array.isArray(list.details) ? list.details : [];
+    if (details.length) {
+      for (const detail of details) {
+        $("details").append(el("dt", null, detail.title), el("dd", null, detail.value));
+      }
+      $("details-card").hidden = false;
+    }
+
+    $("status").hidden = true;
+    $("list").hidden = false;
+  }
+
+  async function lookup(environment, id) {
+    const endpoint = `https://api.apple-cloudkit.com/database/1/${encodeURIComponent(CONTAINER)}`
+      + `/${environment}/public/records/lookup?ckAPIToken=${encodeURIComponent(API_TOKEN)}`;
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ records: [{ recordName: id }], desiredKeys: ["payload", "photo"] }),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return (await response.json()).records?.[0] ?? null;
+  }
+
+  async function load() {
+    // The list ID rides in the URL fragment (list.html#<id>), which browsers
+    // never send to this web server.
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!/^[a-f0-9]{32}$/.test(id)) {
+      showStatus("This link doesn't look right. Ask whoever sent it for a new one.");
+      return;
+    }
+    try {
+      let record = null;
+      for (const environment of ENVIRONMENTS) {
+        record = await lookup(environment, id);
+        if (record?.serverErrorCode !== "NOT_FOUND") break;
+      }
+      if (!record || record.serverErrorCode) {
+        showStatus(record?.serverErrorCode === "NOT_FOUND"
+          ? "This wish list isn't shared on the web anymore."
+          : "Couldn't load this wish list. Try again in a moment.");
+        return;
+      }
+      const list = JSON.parse(record.fields.payload.value);
+      // CloudKit asset URLs carry a ${f} placeholder for a file name.
+      const photo = record.fields.photo?.value?.downloadURL?.replace("${f}", "photo.jpg");
+      render(list, photo);
+    } catch (error) {
+      console.error(error);
+      showStatus("Couldn't load this wish list. Check your connection and try again.");
+    }
+  }
+
+  window.addEventListener("hashchange", () => location.reload());
+  load();
+</script>
+</body>
+</html>
