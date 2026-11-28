@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A Secret Santa match is private to whoever holds the link: keep it out
+     of search engines and don't leak the page URL to the stores items link to. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>WishBond — Secret Santa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --card: #F0F8FE;
+    --card-edge: #E0F2FE;
+    --brand: #0284C7;
+    --warm: #B08400;
+    --heading: #06243D;
+    --ink: #1B2A38;
+    --muted: #5C7286;
+    --hero: #06243D;
+    --hero-ink: #FFFFFF;
+    --hero-muted: #BFE3F7;
+    --hero-chip: #0B3A5E;
+    --hero-avatar: #38BDF8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #06243D;
+      --card: #0B3A5E;
+      --card-edge: #0F4670;
+      --brand: #38BDF8;
+      --warm: #FFCE00;
+      --heading: #E0F2FE;
+      --ink: #E6EEF5;
+      --muted: #9DB2C4;
+      --hero: #0B3A5E;
+      --hero-chip: #0F4670;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding: 2rem 1rem 3rem;
+  }
+  main { max-width: 32rem; margin: 0 auto; }
+  .hero {
+    background: var(--hero);
+    color: var(--hero-ink);
+    border-radius: 24px;
+    padding: 1.6rem 1.2rem;
+    text-align: center;
+  }
+  .eyebrow { color: #FFCE00; font-size: .8rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+  .lead { color: var(--hero-muted); margin-top: .7rem; }
+  .avatar {
+    width: 104px; height: 104px; border-radius: 50%;
+    margin: .9rem auto 0;
+    background: var(--hero-avatar); color: #06243D;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.6rem; font-weight: 600;
+    object-fit: cover;
+  }
+  h1 { font-size: 2rem; font-weight: 700; margin-top: .5rem; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .7rem; }
+  .chip { background: var(--hero-chip); border-radius: 999px; padding: .2rem .8rem; font-size: .85rem; }
+  .button {
+    display: block; text-align: center; text-decoration: none;
+    font-weight: 600; border-radius: 999px; padding: .75rem 1rem; margin-top: 1.1rem;
+    background: #FFFFFF; color: #06243D;
+  }
+  .secret { color: var(--hero-muted); font-size: .8rem; margin-top: .8rem; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--card-edge);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+  }
+  h2 { color: var(--heading); font-size: 1rem; font-weight: 600; margin-bottom: .4rem; }
+  ul { list-style: none; }
+  li { padding: .45rem 0; border-top: 1px solid var(--card-edge); display: flex; gap: .6rem; }
+  li:first-child { border-top: none; }
+  .arrow { color: var(--warm); }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .status { color: var(--muted); text-align: center; padding: 3rem 0; }
+  .cta { text-align: center; margin-top: 2rem; color: var(--muted); font-size: .9rem; }
+  .cta a {
+    display: inline-block; margin-top: .6rem; background: var(--brand); color: #FFFFFF;
+    font-weight: 600; text-decoration: none; padding: .6rem 1.3rem; border-radius: 999px;
+  }
+  @media (prefers-color-scheme: dark) { .cta a { color: #06243D; } }
+  .cta .secondary { background: none; color: var(--brand); border: 1px solid var(--brand); }
+  .fine { margin-top: 1rem; font-size: .8rem; }
+  .fine a { color: var(--muted); background: none; padding: 0; margin: 0; font-weight: 400; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="status" id="status">Opening your Secret Santa…</p>
+
+  <div id="match" hidden>
+    <div class="hero">
+      <p class="eyebrow" id="exchange-name"></p>
+      <p class="lead" id="lead"></p>
+      <img class="avatar" id="photo" alt="" hidden>
+      <div class="avatar" id="initial" aria-hidden="true"></div>
+      <h1 id="receiver"></h1>
+      <div class="chips" id="chips"></div>
+      <a class="button" id="list-link" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+      <p class="secret" id="no-list" hidden></p>
+      <p class="secret">Keep this link to yourself. It only shows your match.</p>
+    </div>
+
+    <section id="reveal" hidden>
+      <h2>Who had whom</h2>
+      <ul id="reveal-list"></ul>
+    </section>
+
+    <section>
+      <h2>Everyone in this Secret Santa</h2>
+      <p id="members"></p>
+      <p class="muted" id="rules"></p>
+    </section>
+  </div>
+
+  <div class="cta">
+    Have an iPhone? See this in WishBond and make your own wish list, so whoever drew you knows what you'd love.<br>
+    <a id="open-app" class="secondary" href="#" hidden>Open in WishBond</a>
+    <a id="app-store" href="#">Get WishBond for iPhone</a>
+    <p class="fine"><a href="privacy.html">Privacy Policy</a></p>
+  </div>
+</main>
+
+<script>
+  // ---- Configuration -------------------------------------------------------
+  // Same container, environments and API tokens as list.html (see there).
+  // SALT must match SantaKey in the app (SecretSantaService.swift).
+  const CONTAINER = "iCloud.jnunez.Gift-It-2026";
+  const ENVIRONMENTS = ["production", "development"];
+  const API_TOKENS = {
+    production: "098ed62ee339dc51ab4ce7c2f04739508279a82e6fabdea98641049ad236f08f",
+    development: "2777678c7d148d75658fd5bc0bf8b56221ddea3252464ba581f63fd50559173c",
+  };
+  const APP_STORE_URL = "https://apps.apple.com/app/id6839473446";
+  const SALT = "wishbond-santa-v1:";
+
+  const $ = (id) => document.getElementById(id);
+  $("app-store").href = APP_STORE_URL;
+
+  function showStatus(message) {
+    $("status").textContent = message;
+    $("status").hidden = false;
+    $("match").hidden = true;
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;   // never innerHTML: names are user data
+    return node;
+  }
+
+  async function hashName(...parts) {
+    const data = new TextEncoder().encode(SALT + parts.join(":"));
+    const digest = await crypto.subtle.digest("SHA-256", data);
+    return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function lookup(environment, names, keys) {
+    const endpoint = `https://api.apple-cloudkit.com/database/1/${encodeURIComponent(CONTAINER)}`
+      + `/${environment}/public/records/lookup?ckAPIToken=${encodeURIComponent(API_TOKENS[environment])}`;
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ records: names.map((recordName) => ({ recordName })), desiredKeys: keys }),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return (await response.json()).records ?? [];
+  }
+
+  async function payload(environment, name) {
+    const [record] = await lookup(environment, [name], ["payload"]);
+    if (!record || record.serverErrorCode) return null;
+    try { return JSON.parse(record.fields.payload.value); } catch { return null; }
+  }
+
+  function day(value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+    return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
+  }
+
+  function money(amount, currency) {
+    const whole = Math.round(amount) === amount;
+    try {
+      return new Intl.NumberFormat(undefined, {
+        style: "currency", currency: currency || "USD",
+        minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2,
+      }).format(amount);
+    } catch { return `$${amount}`; }
+  }
+
+  async function load() {
+    // The token rides in the URL fragment (santa.html#<token>), which
+    // browsers never send to this web server.
+    const token = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    if (!/^[a-f0-9]{32}$/.test(token)) {
+      showStatus("This link doesn't look right. Ask whoever sent it for a new one.");
+      return;
+    }
+    $("open-app").href = `wishbond://santa/${token}`;
+    $("open-app").hidden = !/iPhone|iPad/.test(navigator.userAgent);
+
+    try {
+      let environment = null, assignment = null;
+      for (const env of ENVIRONMENTS) {
+        assignment = await payload(env, token);
+        if (assignment) { environment = env; break; }
+      }
+      if (!assignment) {
+        showStatus("This Secret Santa link doesn't work anymore. The organizer may have ended it or redrawn without you.");
+        return;
+      }
+      const exchange = await payload(environment, assignment.exchangeID);
+      if (!exchange) {
+        showStatus("This Secret Santa has ended.");
+        return;
+      }
+      const member = (id) => (exchange.members || []).find((m) => m.id === id);
+      const giver = member(assignment.giverID);
+      const receiver = member(assignment.receiverID);
+      if (!giver || !receiver) {
+        showStatus("Couldn't open this match. Ask the organizer to send your link again.");
+        return;
+      }
+
+      document.title = `${exchange.name} — WishBond`;
+      $("exchange-name").textContent = exchange.name;
+      $("lead").textContent = `Hi ${giver.name}. You're Secret Santa for`;
+      $("receiver").textContent = receiver.name;
+      $("initial").textContent = (receiver.name || "?").trim().charAt(0).toUpperCase();
+
+      const exchangeDay = day(exchange.exchangeDay);
+      if (typeof exchange.budget === "number") {
+        $("chips").append(el("span", "chip", `${money(exchange.budget, exchange.currency)} limit`));
+      }
+      if (exchangeDay) {
+        $("chips").append(el("span", "chip",
+          exchangeDay.toLocaleDateString(undefined, { month: "short", day: "numeric" })));
+      }
+
+      // Their list: the web copy named on the exchange, or one they attached.
+      let listID = receiver.webListID;
+      if (!listID) {
+        const attached = await payload(environment, await hashName("list", exchange.id, receiver.id));
+        listID = attached?.webListID;
+      }
+      if (listID) {
+        const [listRecord] = await lookup(environment, [listID], ["photo"]);
+        const photo = listRecord?.fields?.photo?.value?.downloadURL?.replace("${f}", "photo.jpg");
+        if (photo) {
+          $("photo").src = photo;
+          $("photo").alt = receiver.name;
+          $("photo").hidden = false;
+          $("initial").hidden = true;
+        }
+        $("list-link").href = `list.html#${listID}`;
+        $("list-link").textContent = `See ${receiver.name}'s Wish List`;
+        $("list-link").hidden = false;
+      } else {
+        $("no-list").textContent = `${receiver.name} hasn't shared a wish list with this Secret Santa yet.`;
+        $("no-list").hidden = false;
+      }
+
+      const names = (exchange.members || []).map((m) => m.name);
+      $("members").textContent = names.join(", ");
+      const rules = [];
+      if (exchangeDay) {
+        rules.push(`Exchange on ${exchangeDay.toLocaleDateString(undefined, { month: "long", day: "numeric" })}.`);
+      }
+      const revealDay = exchangeDay && new Date(exchangeDay.getFullYear(), exchangeDay.getMonth(), exchangeDay.getDate() + 1);
+      if (exchange.rules?.revealAfterExchange && revealDay) {
+        rules.push(`Who had whom is revealed on ${revealDay.toLocaleDateString(undefined, { month: "short", day: "numeric" })}.`);
+      }
+      if (exchange.organizerName) rules.push(`Organized by ${exchange.organizerName}.`);
+      $("rules").textContent = rules.join(" ");
+
+      // After the day (when the rules say so): who had whom.
+      if (exchange.rules?.revealAfterExchange && revealDay && new Date() >= revealDay) {
+        const reveal = await payload(environment, await hashName("reveal", exchange.id));
+        for (const match of reveal?.matches || []) {
+          const li = el("li");
+          li.append(el("span", null, member(match.giverID)?.name ?? "?"),
+                    el("span", "arrow", "→"),
+                    el("span", null, member(match.receiverID)?.name ?? "?"));
+          $("reveal-list").append(li);
+        }
+        $("reveal").hidden = !(reveal?.matches?.length);
+      }
+
+      $("status").hidden = true;
+      $("match").hidden = false;
+    } catch (error) {
+      console.error(error);
+      showStatus("Couldn't open your Secret Santa. Check your connection and try again.");
+    }
+  }
+
+  window.addEventListener("hashchange", () => location.reload());
+  load();
+</script>
+</body>
+</html>
