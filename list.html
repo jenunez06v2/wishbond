@@ -288,6 +288,11 @@
         return;
       }
       const list = JSON.parse(record.fields.payload.value);
+      // A Secret Santa copy of someone's list closes when the exchange is over.
+      if (list.closesAt && new Date() >= new Date(list.closesAt)) {
+        showStatus("This list was shared for a Secret Santa that's over, so it isn't available anymore.");
+        return;
+      }
       // CloudKit asset URLs carry a ${f} placeholder for a file name.
       const photo = record.fields.photo?.value?.downloadURL?.replace("${f}", "photo.jpg");
       render(list, photo);

@@ -89,6 +89,7 @@
   li:first-child { border-top: none; }
   .arrow { color: var(--warm); }
   .muted { color: var(--muted); font-size: .9rem; }
+  .members a { color: inherit; }
   .status { color: var(--muted); text-align: center; padding: 3rem 0; }
   .cta { text-align: center; margin-top: 2rem; color: var(--muted); font-size: .9rem; }
   .cta a {
@@ -126,7 +127,7 @@
 
     <section>
       <h2>Everyone in this Secret Santa</h2>
-      <p id="members"></p>
+      <p id="members" class="members"></p>
       <p class="muted" id="rules"></p>
     </section>
   </div>
@@ -233,6 +234,10 @@
         showStatus("This Secret Santa has ended.");
         return;
       }
+      if (exchange.canceledAt) {
+        showStatus("The organizer canceled this Secret Santa.");
+        return;
+      }
       const member = (id) => (exchange.members || []).find((m) => m.id === id);
       const giver = member(assignment.giverID);
       const receiver = member(assignment.receiverID);
@@ -248,6 +253,16 @@
       $("initial").textContent = (receiver.name || "?").trim().charAt(0).toUpperCase();
 
       const exchangeDay = day(exchange.exchangeDay);
+      // Same moments as SantaExchange in the app: it ends as the next day
+      // begins; managed members' Santa lists close then, or on the day
+      // itself when matches stay secret.
+      const endsAt = exchangeDay && new Date(exchangeDay.getFullYear(), exchangeDay.getMonth(), exchangeDay.getDate() + 1);
+      const listsCloseAt = exchange.rules?.revealAfterExchange ? endsAt : exchangeDay;
+      const listsOpen = !!listsCloseAt && new Date() < listsCloseAt;
+      const listFor = (m) => (listsOpen && m.santaListID) || m.webListID || null;
+      if (endsAt && new Date() >= endsAt) {
+        $("chips").append(el("span", "chip", "Ended"));
+      }
       if (typeof exchange.budget === "number") {
         $("chips").append(el("span", "chip", `${money(exchange.budget, exchange.currency)} limit`));
       }
@@ -256,8 +271,9 @@
           exchangeDay.toLocaleDateString(undefined, { month: "short", day: "numeric" })));
       }
 
-      // Their list: the web copy named on the exchange, or one they attached.
-      let listID = receiver.webListID;
+      // Their list: their Santa list (someone the organizer manages), the
+      // web copy named on the exchange, or one they attached.
+      let listID = listFor(receiver);
       if (!listID) {
         const attached = await payload(environment, await hashName("list", exchange.id, receiver.id));
         listID = attached?.webListID;
@@ -279,8 +295,20 @@
         $("no-list").hidden = false;
       }
 
-      const names = (exchange.members || []).map((m) => m.name);
-      $("members").textContent = names.join(", ");
+      // Everyone, linked to their list when there is one.
+      (exchange.members || []).forEach((m, index) => {
+        if (index > 0) $("members").append(", ");
+        const id = listFor(m);
+        if (id) {
+          const a = el("a", null, m.name);
+          a.href = `list.html#${id}`;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          $("members").append(a);
+        } else {
+          $("members").append(m.name);
+        }
+      });
       const rules = [];
       if (exchangeDay) {
         rules.push(`Exchange on ${exchangeDay.toLocaleDateString(undefined, { month: "long", day: "numeric" })}.`);
