@@ -113,6 +113,7 @@
   .caption { color: var(--muted); font-size: .8rem; margin-top: .1rem; overflow-wrap: anywhere; }
   .open { color: var(--brand); opacity: .7; font-size: 1.6rem; display: flex; }
   .empty { color: var(--muted); text-align: center; padding: 1.4rem 0 1.2rem; font-size: .95rem; }
+  .purchased-note { color: var(--muted); font-size: .8rem; text-align: center; margin: -.4rem 0 1rem; }
 
   /* Notes and More Details. */
   h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: .4rem; }
@@ -160,6 +161,7 @@
       <span id="birthday" hidden></span>
       <span id="updated" hidden></span>
     </div>
+    <p class="purchased-note" id="purchased-note" hidden>This list doesn't show anything already purchased.</p>
     <section class="card" id="wishes">
       <div class="chips" id="chips" role="group" aria-label="Show"></div>
       <ul id="items"></ul>
@@ -319,7 +321,8 @@
     return li;
   }
 
-  function render(list, photoURL) {
+  // `hidesPurchased`: purchased wishes were looked up and left out (build 20).
+  function render(list, photoURL, hidesPurchased) {
     document.title = `${list.name}'s Wish List — WishBond`;
     $("name").textContent = list.name;
 
@@ -348,6 +351,7 @@
     if (!match && !updated) $("meta").hidden = true;
 
     const items = Array.isArray(list.items) ? list.items : [];
+    $("purchased-note").hidden = !hidesPurchased;
     const mustHaves = items.filter((item) => item.mustHave);
     const rest = items.filter((item) => !item.mustHave);
 
@@ -362,7 +366,9 @@
       const ul = $("items");
       ul.replaceChildren(...mustHaves.map(itemRow), ...shown.map(itemRow));
       if (shown.length === 0 && mustHaves.length === 0) {
-        const text = items.length === 0 ? "No wishes on this list yet." : `Nothing in ${selected.title} yet.`;
+        const text = items.length === 0
+          ? (hidesPurchased && list.hiddenCount > 0 ? "Everything on this list has been purchased." : "No wishes on this list yet.")
+          : `Nothing in ${selected.title} yet.`;
         ul.append(el("li", "empty", text));
       }
     };
@@ -399,16 +405,39 @@
     $("list").hidden = false;
   }
 
-  async function lookup(environment, id) {
+  async function lookupRecords(environment, names, desiredKeys) {
     const endpoint = `https://api.apple-cloudkit.com/database/1/${encodeURIComponent(CONTAINER)}`
       + `/${environment}/public/records/lookup?ckAPIToken=${encodeURIComponent(API_TOKENS[environment])}`;
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ records: [{ recordName: id }], desiredKeys: ["payload", "photo"] }),
+      body: JSON.stringify({ records: names.map((recordName) => ({ recordName })), desiredKeys }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return (await response.json()).records?.[0] ?? null;
+    return (await response.json()).records ?? [];
+  }
+
+  async function lookup(environment, id) {
+    return (await lookupRecords(environment, [id], ["payload", "photo"]))[0] ?? null;
+  }
+
+  // Purchased wishes stay off the page (owner, build 20), so nobody buys one
+  // twice. Each wish carries the name of its PurchaseMark (the app's
+  // PurchaseKey); a mark that's there means someone checked it off. Returns
+  // the names found, or null when the check couldn't be made (then nothing
+  // is hidden and the page doesn't say it hides anything).
+  async function purchasedMarks(environment, items) {
+    const names = items.map((item) => item.mark).filter((mark) => /^[a-f0-9]{64}$/.test(mark || ""));
+    if (names.length === 0) return null;
+    const found = new Set();
+    for (let start = 0; start < names.length; start += 200) {
+      const records = await lookupRecords(environment, names.slice(start, start + 200), ["markedAt"]);
+      for (const record of records) {
+        if (!record.serverErrorCode && record.recordName) found.add(record.recordName);
+        else if (record.serverErrorCode && record.serverErrorCode !== "NOT_FOUND") return null;
+      }
+    }
+    return found;
   }
 
   async function load() {
@@ -421,8 +450,10 @@
     }
     try {
       let record = null;
+      let found = ENVIRONMENTS[0];
       for (const environment of ENVIRONMENTS) {
         record = await lookup(environment, id);
+        found = environment;
         if (record?.serverErrorCode !== "NOT_FOUND") break;
       }
       if (!record || record.serverErrorCode) {
@@ -439,7 +470,18 @@
       }
       // CloudKit asset URLs carry a ${f} placeholder for a file name.
       const photo = record.fields.photo?.value?.downloadURL?.replace("${f}", "photo.jpg");
-      render(list, photo);
+      let purchased = null;
+      try {
+        purchased = await purchasedMarks(found, Array.isArray(list.items) ? list.items : []);
+      } catch (error) {
+        console.error(error);   // shown in full rather than not at all
+      }
+      if (purchased) {
+        const before = list.items.length;
+        list.items = list.items.filter((item) => !purchased.has(item.mark));
+        list.hiddenCount = before - list.items.length;
+      }
+      render(list, photo, purchased !== null);
     } catch (error) {
       console.error(error);
       showStatus("Couldn't load this wish list. Check your connection and try again.");
