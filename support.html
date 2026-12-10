@@ -63,6 +63,7 @@
   ul { padding-left: 1.3rem; }
   strong { font-weight: 600; }
   a { color: var(--brand); overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
   footer {
     margin-top: 3rem;
     padding-top: 1.2rem;
@@ -74,7 +75,7 @@
 </style>
 </head>
 <body>
-<main>
+<main id="en" lang="en">
   <header>
     <img class="app-icon" alt="WishBond app icon" src="icon.png">
     <h1>WishBond Support</h1>
@@ -130,5 +131,79 @@
     <a href="privacy.html">Privacy Policy</a>
   </footer>
 </main>
+<main id="es" lang="es" hidden>
+  <header>
+    <img class="app-icon" alt="Ícono de la app WishBond" src="icon.png">
+    <h1>Soporte de WishBond</h1>
+    <p class="meta">Preguntas, errores o ideas: <a href="mailto:jenunez06@gmail.com?subject=WishBond%20Support">jenunez06@gmail.com</a></p>
+  </header>
+
+  <div class="summary">
+    WishBond guarda tu lista de deseos en tu propia cuenta de iCloud y la
+    comparte con los amigos y familiares que tú eliges, para que siempre sepan
+    qué regalarte. Escríbenos cuando quieras y te responderemos.
+  </div>
+
+  <h2>Lo que necesitas</h2>
+  <ul>
+    <li>Un iPhone con iOS 26 o posterior.</li>
+    <li>Haber iniciado sesión en iCloud (Configuración → tu nombre). Compartir
+    y sincronizar no funcionan sin eso.</li>
+  </ul>
+
+  <h2>Preguntas frecuentes</h2>
+  <p><strong>Una lista que alguien compartió conmigo no aparece.</strong> Abre
+  el enlace de la invitación en el iPhone donde usas WishBond, con la sesión
+  iniciada en la misma cuenta de Apple a la que se envió la invitación. Luego
+  espera un minuto a que se sincronice y revisa que tengas conexión a
+  internet.</p>
+  <p><strong>Mis cambios no aparecen en el teléfono de otra persona.</strong>
+  Los cambios se sincronizan por iCloud y suelen llegar en unos segundos o un
+  minuto. Asegúrate de que los dos teléfonos tengan conexión y sesión iniciada
+  en iCloud.</p>
+  <p><strong>¿Puedo hacer una lista para alguien que no tiene teléfono?</strong>
+  Sí. Agrégale un perfil en Amigos. Esa lista es tuya, y puedes compartirla
+  con otras personas, incluso con permiso para hacer cambios si quieres ayuda
+  para mantenerla al día.</p>
+  <p><strong>¿Cómo dejo de compartir mi lista?</strong> Abre tu lista, toca el
+  botón de compartir y quita a la persona o deja de compartir. La lista
+  desaparece de su teléfono.</p>
+  <p><strong>¿Cómo quito una lista que alguien compartió conmigo?</strong> En
+  Amigos, desliza la lista y toca Quitar. Esto solo la quita de tu teléfono;
+  su dueño conserva su lista.</p>
+
+  <p><strong>¿Puedo compartir con alguien que no tiene iPhone?</strong> Sí.
+  Toca el botón de compartir en tu lista y toca Invitar junto a esa persona, o
+  Crear enlace web. Recibe un enlace que abre tu lista en cualquier navegador.
+  Puedes desactivar el enlace desde la misma pantalla.</p>
+  <p><strong>¿Cómo ven mis amigos que estoy en WishBond?</strong> En
+  Configuración, activa Que tus amigos te encuentren y agrega tu número. Los
+  amigos que tienen ese número en sus contactos ven la etiqueta En WishBond
+  junto a tu nombre.</p>
+
+  <h2>Privacidad</h2>
+  <p>No podemos ver tus listas y no recopilamos datos de uso. Los enlaces web
+  y Que tus amigos te encuentren son opcionales y se explican en la
+  <a href="privacy.html">política de privacidad</a> completa.</p>
+
+  <footer>
+    WishBond · No vuelvas a adivinar qué regalar. ·
+    <a href="privacy.html">Política de privacidad</a>
+  </footer>
+</main>
+<script>
+  // English or Spanish from the browser's languages (build 21), like
+  // list.html and santa.html; `?lang=es` or `?lang=en` picks one by hand.
+  (() => {
+    const tag = [new URLSearchParams(location.search).get("lang"),
+                 ...(navigator.languages || [navigator.language || "en"])]
+      .find((t) => /^(en|es)(-|$)/i.test(t || "")) || "en";
+    const lang = tag.slice(0, 2).toLowerCase();
+    document.documentElement.lang = lang;
+    document.getElementById("en").hidden = lang !== "en";
+    document.getElementById("es").hidden = lang !== "es";
+    if (lang === "es") document.title = "WishBond — Soporte";
+  })();
+</script>
 </body>
 </html>

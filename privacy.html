@@ -63,6 +63,7 @@
   ul { padding-left: 1.3rem; }
   strong { font-weight: 600; }
   a { color: var(--brand); overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
   footer {
     margin-top: 3rem;
     padding-top: 1.2rem;
@@ -74,7 +75,7 @@
 </style>
 </head>
 <body>
-<main>
+<main id="en" lang="en">
   <header>
     <img class="app-icon" alt="WishBond app icon" src="icon.png">
     <h1>WishBond Privacy Policy</h1>
@@ -230,5 +231,189 @@
     <a href="mailto:jenunez06@gmail.com">jenunez06@gmail.com</a>
   </footer>
 </main>
+<main id="es" lang="es" hidden>
+  <header>
+    <img class="app-icon" alt="Ícono de la app WishBond" src="icon.png">
+    <h1>Política de privacidad de WishBond</h1>
+    <p class="meta">Vigente desde el 26 de noviembre de 2026 · Josue Nunez · <a href="mailto:jenunez06@gmail.com">jenunez06@gmail.com</a></p>
+  </header>
+
+  <div class="summary">
+    <strong>En pocas palabras:</strong> WishBond guarda tus listas de deseos en
+    <strong>tu propia cuenta de iCloud</strong>. No tenemos servidores, no
+    recopilamos datos de uso, no mostramos anuncios y no le vendemos nada a
+    nadie. Tus listas solo se comparten con las personas que tú eliges. Dos
+    funciones opcionales usan en su lugar la base de datos pública de iCloud
+    de WishBond: un <strong>enlace web</strong> a tu lista para personas sin
+    iPhone, y <strong>Que tus amigos te encuentren</strong>, que guarda un
+    código cifrado hecho a partir de tu número de teléfono. Las dos están
+    desactivadas hasta que las actives, y puedes desactivarlas cuando quieras.
+  </div>
+
+  <h2>Qué guarda WishBond y dónde</h2>
+  <p>WishBond guarda solo lo que <strong>tú</strong> escribes, en la base de
+  datos privada de iCloud vinculada a <strong>tu</strong> cuenta de Apple y en
+  tus dispositivos:</p>
+  <ul>
+    <li><strong>Perfiles</strong>: un nombre, una foto opcional, un
+    cumpleaños, notas libres y detalles opcionales como color, deporte o libro
+    favorito, pasatiempos y sueños. Esto incluye tu propio perfil y los
+    perfiles que administras para familiares que no tienen teléfono.</li>
+    <li><strong>Deseos</strong>: un título, una categoría (Me encantaría, Me
+    gustaría, No lo necesito) y un enlace opcional a una tienda.</li>
+    <li><strong>Ajustes de la app</strong>: preferencias pequeñas, como si ya
+    viste la pantalla de bienvenida, guardadas en tu dispositivo.</li>
+  </ul>
+  <p>Nada de esto se guarda en un servidor nuestro. No tenemos ninguno. Las
+  dos funciones opcionales de abajo son las únicas veces en que algo se
+  guarda fuera de tu base de datos privada de iCloud.</p>
+
+  <h2>Compartir tus listas</h2>
+  <p>Cuando compartes una lista, WishBond usa la función de compartir de
+  iCloud de Apple. Solo las personas que invitas pueden verla, y solo con sus
+  propias cuentas de iCloud. Tu propia lista se comparte solo para ver. Las
+  listas que administras para otra persona se pueden compartir con permiso
+  para hacer cambios, si así lo eliges.</p>
+  <p>Puedes dejar de compartir con cualquier persona en cualquier momento
+  desde la pantalla de compartir, y la lista desaparece de su dispositivo. Las
+  listas que otros comparten contigo se pueden quitar de tu dispositivo en
+  cualquier momento; quitar una nunca elimina la copia de su dueño.</p>
+
+  <h2>Enlaces web (opcional)</h2>
+  <p>Para compartir una lista con alguien que no tiene iPhone, puedes crear
+  un enlace web, o WishBond crea uno cuando le mandas una invitación por
+  mensaje a un contacto que no está en WishBond. Esto guarda una copia de
+  solo lectura de ese perfil en la base de datos <strong>pública</strong> de
+  iCloud de WishBond: el nombre, la foto, el mes y el día del cumpleaños
+  (nunca el año), las notas, Más detalles y los deseos con sus enlaces a
+  tiendas.</p>
+  <ul>
+    <li><strong>Cualquiera que tenga el enlace puede ver la copia</strong>, así
+    que compártelo solo con personas a quienes les mostrarías la lista. Cada
+    enlace usa un identificador largo y aleatorio; las copias no se pueden
+    buscar ni listar, y la página les pide a los buscadores que no la
+    indexen.</li>
+    <li>La copia se actualiza cuando la lista cambia, mientras el enlace esté
+    activado.</li>
+    <li>Desactiva el enlace desde la pantalla de compartir de la lista, o
+    elimina el perfil, y la copia se elimina y el enlace deja de
+    funcionar.</li>
+    <li>La copia la guarda iCloud de Apple. Como desarrollador de la app,
+    podríamos ver los registros de la base de datos pública en las
+    herramientas para desarrolladores de Apple; no lo hacemos, y nunca los
+    usamos para nada más.</li>
+  </ul>
+
+  <h2>Contactos y Que tus amigos te encuentren (opcional)</h2>
+  <p>Cuando compartes una lista, puedes dejar que WishBond lea tus contactos
+  para mostrar cuáles ya están en WishBond. <strong>Tus contactos se quedan
+  en tu iPhone.</strong> WishBond convierte el número de teléfono de cada
+  contacto en un código cifrado (un hash de un solo sentido) en tu
+  dispositivo y le pregunta a la base de datos pública de iCloud de WishBond
+  qué códigos existen. Los nombres y números en sí nunca se suben ni se
+  guardan.</p>
+  <p>Esos códigos solo existen para las personas que activan <strong>Que tus
+  amigos te encuentren</strong> en Configuración. Al hacerlo, se guarda en la
+  base de datos pública un código cifrado hecho a partir de tu número de
+  teléfono, para que los amigos que tienen tu número vean que estás en
+  WishBond. Como cualquier hash de un número de teléfono, en principio
+  alguien que ya tiene ese número podría relacionarlo con él. Quita tu número
+  en Configuración cuando quieras y el código se elimina.</p>
+  <p>Cuando tocas Invitar o Compartir junto a un contacto, WishBond abre en
+  Mensajes un mensaje listo para enviar. No se envía nada hasta que tú lo
+  envíes.</p>
+
+  <h2>Fotos</h2>
+  <p>Cuando agregas una foto de perfil, eliges una sola imagen con el
+  selector de fotos de Apple. WishBond nunca tiene acceso al resto de tu
+  fototeca. La foto que eliges se guarda con ese perfil en tu cuenta de
+  iCloud.</p>
+
+  <h2>Enlaces a tiendas</h2>
+  <p>Los enlaces a tiendas que agregas a tus deseos se guardan como texto.
+  WishBond no se comunica con esos sitios; un enlace se abre en tu navegador
+  solo cuando lo tocas, y desde ese momento aplica la política de privacidad
+  de ese sitio.</p>
+
+  <h2>Lo que no hacemos</h2>
+  <ul>
+    <li><strong>No tenemos acceso a tus listas.</strong> Tus datos se
+    sincronizan directamente entre tus dispositivos, tu cuenta de iCloud y las
+    personas con quienes compartes, usando las herramientas de Apple. No
+    tenemos forma de leerlos. Las únicas excepciones son las copias web y los
+    códigos de teléfono cifrados opcionales descritos arriba.</li>
+    <li><strong>Sin cuentas.</strong> No hay que registrarse. WishBond usa la
+    cuenta de iCloud que ya está en tu iPhone.</li>
+    <li><strong>Sin análisis ni rastreo.</strong> WishBond no contiene SDK de
+    análisis, publicidad, rastreadores ni código de terceros que envíe datos a
+    ningún lado.</li>
+    <li><strong>No vendemos ni compartimos datos.</strong> Nunca vendemos ni
+    compartimos nada, y no usamos las copias web ni los códigos de teléfono
+    para nada más que las funciones de arriba.</li>
+  </ul>
+
+  <h2>Cifrado</h2>
+  <p>Tus datos están <strong>cifrados en tránsito y en reposo</strong> por la
+  infraestructura de iCloud de Apple. Si activas la <strong>Protección
+  avanzada de datos</strong> en tu cuenta de Apple (Configuración → tu nombre
+  → iCloud → Protección avanzada de datos), más de tus datos de iCloud quedan
+  cifrados de extremo a extremo. La documentación de Apple explica qué datos
+  cubre.</p>
+
+  <h2>Lo que tú controlas</h2>
+  <ul>
+    <li><strong>Editar o eliminar</strong> cualquier deseo o perfil que hayas
+    creado, en cualquier momento.</li>
+    <li><strong>Dejar de compartir</strong> una lista, o quitar a una persona,
+    en cualquier momento.</li>
+    <li><strong>Quitar</strong> una lista que alguien compartió contigo
+    deslizándola en Amigos.</li>
+    <li><strong>Desactivar un enlace web</strong> desde la pantalla de
+    compartir de la lista.</li>
+    <li><strong>Quitar tu número</strong> de Que tus amigos te encuentren en
+    Configuración.</li>
+    <li><strong>El acceso a Contactos</strong> se puede desactivar cuando
+    quieras en Configuración → Apps → WishBond.</li>
+    <li><strong>Quitar todo</strong> eliminando la app y luego eliminando los
+    datos de WishBond en Configuración → tu nombre → iCloud → Administrar
+    almacenamiento de la cuenta.</li>
+  </ul>
+
+  <h2>Cómo contactarnos</h2>
+  <p>Si nos escribes para pedir ayuda o sugerir una función, recibimos solo
+  lo que decides enviar, y lo usamos solo para responderte.</p>
+
+  <h2>Menores</h2>
+  <p>WishBond no está dirigida a menores de 13 años, y no recopilamos
+  información de menores a sabiendas. Un padre o una madre puede crear un
+  perfil para un hijo o una hija, como un cumpleaños y una lista de deseos.
+  Ese perfil vive en la propia cuenta de iCloud del padre o la madre y solo
+  se comparte con las personas que elija (incluso mediante un enlace web, si
+  crea uno).</p>
+
+  <h2>Cambios a esta política</h2>
+  <p>Si esta política cambia, la nueva versión se publicará en esta dirección
+  con una nueva fecha de vigencia. Como tus listas viven en tu propia cuenta
+  de iCloud, un cambio de política nunca puede darnos acceso a ellas.</p>
+
+  <footer>
+    WishBond · No vuelvas a adivinar qué regalar. ·
+    <a href="mailto:jenunez06@gmail.com">jenunez06@gmail.com</a>
+  </footer>
+</main>
+<script>
+  // English or Spanish from the browser's languages (build 21), like
+  // list.html and santa.html; `?lang=es` or `?lang=en` picks one by hand.
+  (() => {
+    const tag = [new URLSearchParams(location.search).get("lang"),
+                 ...(navigator.languages || [navigator.language || "en"])]
+      .find((t) => /^(en|es)(-|$)/i.test(t || "")) || "en";
+    const lang = tag.slice(0, 2).toLowerCase();
+    document.documentElement.lang = lang;
+    document.getElementById("en").hidden = lang !== "en";
+    document.getElementById("es").hidden = lang !== "es";
+    if (lang === "es") document.title = "WishBond — Política de privacidad";
+  })();
+</script>
 </body>
 </html>

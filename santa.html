@@ -105,7 +105,7 @@
 </head>
 <body>
 <main>
-  <p class="status" id="status">Opening your Secret Santa…</p>
+  <p class="status" id="status" data-i18n="opening">Opening your Secret Santa…</p>
 
   <div id="match" hidden>
     <div class="hero">
@@ -117,26 +117,26 @@
       <div class="chips" id="chips"></div>
       <a class="button" id="list-link" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
       <p class="secret" id="no-list" hidden></p>
-      <p class="secret">Keep this link to yourself. It only shows your match.</p>
+      <p class="secret" data-i18n="keepSecret">Keep this link to yourself. It only shows your match.</p>
     </div>
 
     <section id="reveal" hidden>
-      <h2>Who had whom</h2>
+      <h2 data-i18n="whoHadWhom">Who had whom</h2>
       <ul id="reveal-list"></ul>
     </section>
 
     <section>
-      <h2>Everyone in this Secret Santa</h2>
+      <h2 data-i18n="everyone">Everyone in this Secret Santa</h2>
       <p id="members" class="members"></p>
       <p class="muted" id="rules"></p>
     </section>
   </div>
 
   <div class="cta">
-    Have an iPhone? See this in WishBond and make your own wish list, so whoever drew you knows what you'd love.<br>
-    <a id="open-app" class="secondary" href="#" hidden>Open in WishBond</a>
-    <a id="app-store" href="#">Get WishBond for iPhone</a>
-    <p class="fine"><a href="privacy.html">Privacy Policy</a></p>
+    <span data-i18n="cta">Have an iPhone? See this in WishBond and make your own wish list, so whoever drew you knows what you'd love.</span><br>
+    <a id="open-app" class="secondary" href="#" data-i18n="openApp" hidden>Open in WishBond</a>
+    <a id="app-store" href="#" data-i18n="getApp">Get WishBond for iPhone</a>
+    <p class="fine"><a href="privacy.html" data-i18n="privacy">Privacy Policy</a></p>
   </div>
 </main>
 
@@ -152,6 +152,74 @@
   };
   const APP_STORE_URL = "https://apps.apple.com/app/id6839473446";
   const SALT = "wishbond-santa-v1:";
+
+  // ---- Language (build 21) -------------------------------------------------
+  // English or Spanish, from the browser's own preferences, in the app's
+  // words (es-419, tú; see docs/SPANISH_GLOSSARY.md). Same as list.html.
+  // `?lang=es` or `?lang=en` picks one by hand, for checking the page.
+  const LOCALE = [new URLSearchParams(location.search).get("lang"),
+                  ...(navigator.languages || [navigator.language || "en"])]
+    .find((tag) => /^(en|es)(-|$)/i.test(tag || ""))?.replace(/^es$/i, "es-419") || "en";
+  const LANG = LOCALE.slice(0, 2).toLowerCase();
+  document.documentElement.lang = LANG;
+  const STRINGS = {
+    en: {
+      pageTitle: "WishBond — Secret Santa",
+      opening: "Opening your Secret Santa…",
+      keepSecret: "Keep this link to yourself. It only shows your match.",
+      whoHadWhom: "Who had whom",
+      everyone: "Everyone in this Secret Santa",
+      cta: "Have an iPhone? See this in WishBond and make your own wish list, so whoever drew you knows what you'd love.",
+      openApp: "Open in WishBond",
+      getApp: "Get WishBond for iPhone",
+      privacy: "Privacy Policy",
+      badLink: "This link doesn't look right. Ask whoever sent it for a new one.",
+      linkGone: "This Secret Santa link doesn't work anymore. The organizer may have ended it or redrawn without you.",
+      ended: "This Secret Santa has ended.",
+      canceled: "The organizer canceled this Secret Santa.",
+      cantOpenMatch: "Couldn't open this match. Ask the organizer to send your link again.",
+      hi: (name) => `Hi ${name}. You're Secret Santa for`,
+      endedChip: "Ended",
+      limit: (amount) => `${amount} limit`,
+      seeList: (name) => `See ${name}'s Wish List`,
+      noList: (name) => `${name} hasn't shared a wish list with this Secret Santa yet.`,
+      exchangeOn: (day) => `Exchange on ${day}.`,
+      revealedOn: (day) => `Who had whom is revealed on ${day}.`,
+      organizedBy: (name) => `Organized by ${name}.`,
+      cantOpen: "Couldn't open your Secret Santa. Check your connection and try again.",
+    },
+    es: {
+      pageTitle: "WishBond — Amigo Secreto",
+      opening: "Abriendo tu Amigo Secreto…",
+      keepSecret: "Guarda este enlace para ti. Solo muestra a quién te tocó.",
+      whoHadWhom: "A quién le tocó quién",
+      everyone: "Todos en este Amigo Secreto",
+      cta: "¿Tienes iPhone? Míralo en WishBond y haz tu propia lista de deseos, para que quien te sacó sepa qué te encantaría.",
+      openApp: "Abrir en WishBond",
+      getApp: "Descarga WishBond para iPhone",
+      privacy: "Política de privacidad",
+      badLink: "Este enlace no parece correcto. Pídele uno nuevo a quien te lo envió.",
+      linkGone: "Este enlace de Amigo Secreto ya no funciona. Quien lo organiza pudo haberlo terminado o vuelto a sortear sin ti.",
+      ended: "Este Amigo Secreto terminó.",
+      canceled: "Quien lo organiza canceló este Amigo Secreto.",
+      cantOpenMatch: "No se pudo abrir a quién te tocó. Pídele a quien lo organiza que te vuelva a enviar tu enlace.",
+      hi: (name) => `Hola, ${name}. Eres Amigo Secreto de`,
+      endedChip: "Terminado",
+      limit: (amount) => `límite de ${amount}`,
+      seeList: (name) => `Ver la lista de deseos de ${name}`,
+      noList: (name) => `${name} aún no ha compartido una lista de deseos con este Amigo Secreto.`,
+      exchangeOn: (day) => `Intercambio el ${day}.`,
+      revealedOn: (day) => `A quién le tocó quién se revela el ${day}.`,
+      organizedBy: (name) => `Organizado por ${name}.`,
+      cantOpen: "No se pudo abrir tu Amigo Secreto. Revisa tu conexión e inténtalo de nuevo.",
+    },
+  };
+  function t(key, ...args) {
+    const value = STRINGS[LANG][key] ?? STRINGS.en[key];
+    return typeof value === "function" ? value(...args) : value;
+  }
+  document.title = t("pageTitle");
+  for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = t(node.dataset.i18n);
 
   const $ = (id) => document.getElementById(id);
   $("app-store").href = APP_STORE_URL;
@@ -201,7 +269,7 @@
   function money(amount, currency) {
     const whole = Math.round(amount) === amount;
     try {
-      return new Intl.NumberFormat(undefined, {
+      return new Intl.NumberFormat(LOCALE, {
         style: "currency", currency: currency || "USD",
         minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2,
       }).format(amount);
@@ -213,7 +281,7 @@
     // browsers never send to this web server.
     const token = decodeURIComponent(location.hash.slice(1)).toLowerCase();
     if (!/^[a-f0-9]{32}$/.test(token)) {
-      showStatus("This link doesn't look right. Ask whoever sent it for a new one.");
+      showStatus(t("badLink"));
       return;
     }
     $("open-app").href = `wishbond://santa/${token}`;
@@ -226,29 +294,29 @@
         if (assignment) { environment = env; break; }
       }
       if (!assignment) {
-        showStatus("This Secret Santa link doesn't work anymore. The organizer may have ended it or redrawn without you.");
+        showStatus(t("linkGone"));
         return;
       }
       const exchange = await payload(environment, assignment.exchangeID);
       if (!exchange) {
-        showStatus("This Secret Santa has ended.");
+        showStatus(t("ended"));
         return;
       }
       if (exchange.canceledAt) {
-        showStatus("The organizer canceled this Secret Santa.");
+        showStatus(t("canceled"));
         return;
       }
       const member = (id) => (exchange.members || []).find((m) => m.id === id);
       const giver = member(assignment.giverID);
       const receiver = member(assignment.receiverID);
       if (!giver || !receiver) {
-        showStatus("Couldn't open this match. Ask the organizer to send your link again.");
+        showStatus(t("cantOpenMatch"));
         return;
       }
 
       document.title = `${exchange.name} — WishBond`;
       $("exchange-name").textContent = exchange.name;
-      $("lead").textContent = `Hi ${giver.name}. You're Secret Santa for`;
+      $("lead").textContent = t("hi", giver.name);
       $("receiver").textContent = receiver.name;
       $("initial").textContent = (receiver.name || "?").trim().charAt(0).toUpperCase();
 
@@ -261,14 +329,14 @@
       const listsOpen = !!listsCloseAt && new Date() < listsCloseAt;
       const listFor = (m) => (listsOpen && m.santaListID) || m.webListID || null;
       if (endsAt && new Date() >= endsAt) {
-        $("chips").append(el("span", "chip", "Ended"));
+        $("chips").append(el("span", "chip", t("endedChip")));
       }
       if (typeof exchange.budget === "number") {
-        $("chips").append(el("span", "chip", `${money(exchange.budget, exchange.currency)} limit`));
+        $("chips").append(el("span", "chip", t("limit", money(exchange.budget, exchange.currency))));
       }
       if (exchangeDay) {
         $("chips").append(el("span", "chip",
-          exchangeDay.toLocaleDateString(undefined, { month: "short", day: "numeric" })));
+          exchangeDay.toLocaleDateString(LOCALE, { month: "short", day: "numeric" })));
       }
 
       // Their list: their Santa list (someone the organizer manages), the
@@ -288,10 +356,10 @@
           $("initial").hidden = true;
         }
         $("list-link").href = `list.html#${listID}`;
-        $("list-link").textContent = `See ${receiver.name}'s Wish List`;
+        $("list-link").textContent = t("seeList", receiver.name);
         $("list-link").hidden = false;
       } else {
-        $("no-list").textContent = `${receiver.name} hasn't shared a wish list with this Secret Santa yet.`;
+        $("no-list").textContent = t("noList", receiver.name);
         $("no-list").hidden = false;
       }
 
@@ -311,13 +379,13 @@
       });
       const rules = [];
       if (exchangeDay) {
-        rules.push(`Exchange on ${exchangeDay.toLocaleDateString(undefined, { month: "long", day: "numeric" })}.`);
+        rules.push(t("exchangeOn", exchangeDay.toLocaleDateString(LOCALE, { month: "long", day: "numeric" })));
       }
       const revealDay = exchangeDay && new Date(exchangeDay.getFullYear(), exchangeDay.getMonth(), exchangeDay.getDate() + 1);
       if (exchange.rules?.revealAfterExchange && revealDay) {
-        rules.push(`Who had whom is revealed on ${revealDay.toLocaleDateString(undefined, { month: "short", day: "numeric" })}.`);
+        rules.push(t("revealedOn", revealDay.toLocaleDateString(LOCALE, { month: "short", day: "numeric" })));
       }
-      if (exchange.organizerName) rules.push(`Organized by ${exchange.organizerName}.`);
+      if (exchange.organizerName) rules.push(t("organizedBy", exchange.organizerName));
       $("rules").textContent = rules.join(" ");
 
       // After the day (when the rules say so): who had whom.
@@ -337,7 +405,7 @@
       $("match").hidden = false;
     } catch (error) {
       console.error(error);
-      showStatus("Couldn't open your Secret Santa. Check your connection and try again.");
+      showStatus(t("cantOpen"));
     }
   }
 

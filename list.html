@@ -151,7 +151,7 @@
   <div class="initial" id="initial" aria-hidden="true" hidden></div>
 </div>
 <main>
-  <p class="status" id="status">Loading the wish list…</p>
+  <p class="status" id="status" data-i18n="loading">Loading the wish list…</p>
 
   <div id="list" hidden>
     <header>
@@ -161,25 +161,25 @@
       <span id="birthday" hidden></span>
       <span id="updated" hidden></span>
     </div>
-    <p class="purchased-note" id="purchased-note" hidden>This list doesn't show anything already purchased.</p>
+    <p class="purchased-note" id="purchased-note" data-i18n="purchasedNote" hidden>This list doesn't show anything already purchased.</p>
     <section class="card" id="wishes">
-      <div class="chips" id="chips" role="group" aria-label="Show"></div>
+      <div class="chips" id="chips" role="group" aria-label="Show" data-i18n-label="show"></div>
       <ul id="items"></ul>
     </section>
     <section class="card" id="notes-card" hidden>
-      <h2>Notes</h2>
+      <h2 data-i18n="notes">Notes</h2>
       <p class="notes" id="notes"></p>
     </section>
     <section class="card" id="details-card" hidden>
-      <h2>More Details</h2>
+      <h2 data-i18n="moreDetails">More Details</h2>
       <dl id="details"></dl>
     </section>
   </div>
 
   <div class="cta">
-    Make your own wish list so friends always know what to gift you.<br>
-    <a class="button" id="app-store" href="#">Get WishBond for iPhone</a>
-    <p class="fine"><a href="privacy.html">Privacy Policy</a></p>
+    <span data-i18n="cta">Make your own wish list so friends always know what to gift you.</span><br>
+    <a class="button" id="app-store" href="#" data-i18n="getApp">Get WishBond for iPhone</a>
+    <p class="fine"><a href="privacy.html" data-i18n="privacy">Privacy Policy</a></p>
   </div>
 </main>
 
@@ -203,6 +203,90 @@
   };
   const APP_STORE_URL = "https://apps.apple.com/app/id6839473446";
 
+  // ---- Language (build 21) -------------------------------------------------
+  // English or Spanish, from the browser's own preferences: whoever opens a
+  // link may not have the app. The words are the app's own (es-419, tú; see
+  // docs/SPANISH_GLOSSARY.md); keep the two in step.
+  // `?lang=es` or `?lang=en` picks one by hand, for checking the page.
+  const LOCALE = [new URLSearchParams(location.search).get("lang"),
+                  ...(navigator.languages || [navigator.language || "en"])]
+    .find((tag) => /^(en|es)(-|$)/i.test(tag || ""))?.replace(/^es$/i, "es-419") || "en";
+  const LANG = LOCALE.slice(0, 2).toLowerCase();
+  document.documentElement.lang = LANG;
+  const STRINGS = {
+    en: {
+      pageTitle: "WishBond — Wish List",
+      listTitle: (name) => `${name}'s Wish List — WishBond`,
+      loading: "Loading the wish list…",
+      purchasedNote: "This list doesn't show anything already purchased.",
+      show: "Show",
+      notes: "Notes",
+      moreDetails: "More Details",
+      cta: "Make your own wish list so friends always know what to gift you.",
+      getApp: "Get WishBond for iPhone",
+      privacy: "Privacy Policy",
+      wouldLove: "Would Love", wouldLike: "Would Like", dontNeed: "Don't Need", all: "All",
+      mustHave: "Must Have",
+      updatedToday: "Updated today",
+      updatedYesterday: "Updated yesterday",
+      updatedDays: (n) => `Updated ${n} days ago`,
+      updatedMonth: "Updated a month ago",
+      updatedMonths: (n) => `Updated ${n} months ago`,
+      updatedYear: "Updated over a year ago",
+      allPurchased: "Everything on this list has been purchased.",
+      noWishes: "No wishes on this list yet.",
+      nothingIn: (category) => `Nothing in ${category} yet.`,
+      badLink: "This link doesn't look right. Ask whoever sent it for a new one.",
+      notShared: "This wish list isn't shared on the web anymore.",
+      cantLoad: "Couldn't load this wish list. Try again in a moment.",
+      santaOver: "This list was shared for a Secret Santa that's over, so it isn't available anymore.",
+      cantLoadOffline: "Couldn't load this wish list. Check your connection and try again.",
+    },
+    es: {
+      pageTitle: "WishBond — Lista de deseos",
+      listTitle: (name) => `Lista de deseos de ${name} — WishBond`,
+      loading: "Cargando la lista de deseos…",
+      purchasedNote: "Esta lista no muestra lo que ya se compró.",
+      show: "Mostrar",
+      notes: "Notas",
+      moreDetails: "Más detalles",
+      cta: "Haz tu propia lista de deseos para que tus amigos siempre sepan qué regalarte.",
+      getApp: "Descarga WishBond para iPhone",
+      privacy: "Política de privacidad",
+      wouldLove: "Me encantaría", wouldLike: "Me gustaría", dontNeed: "No lo necesito", all: "Todo",
+      mustHave: "Debo tener",
+      updatedToday: "Actualizada hoy",
+      updatedYesterday: "Actualizada ayer",
+      updatedDays: (n) => `Actualizada hace ${n} días`,
+      updatedMonth: "Actualizada hace un mes",
+      updatedMonths: (n) => `Actualizada hace ${n} meses`,
+      updatedYear: "Actualizada hace más de un año",
+      allPurchased: "Ya se compró todo lo de esta lista.",
+      noWishes: "Aún no hay deseos en esta lista.",
+      nothingIn: (category) => `Aún no hay nada en “${category}”.`,
+      badLink: "Este enlace no parece correcto. Pídele uno nuevo a quien te lo envió.",
+      notShared: "Esta lista de deseos ya no se comparte en la web.",
+      cantLoad: "No se pudo cargar esta lista de deseos. Inténtalo de nuevo en un momento.",
+      santaOver: "Esta lista se compartió para un Amigo Secreto que ya terminó, así que ya no está disponible.",
+      cantLoadOffline: "No se pudo cargar esta lista de deseos. Revisa tu conexión e inténtalo de nuevo.",
+    },
+  };
+  // More Details labels by ProfileDetail raw value (the app sends `key` from
+  // build 21; older copies only have their owner's `title`).
+  const DETAIL_LABELS = {
+    en: { favoriteColor: "Favorite color", favoriteSport: "Favorite sport", favoriteBook: "Favorite book/genre",
+          favoriteDrink: "Favorite drink", hobbies: "Hobbies", dreams: "Dreams" },
+    es: { favoriteColor: "Color favorito", favoriteSport: "Deporte favorito", favoriteBook: "Libro o género favorito",
+          favoriteDrink: "Bebida favorita", hobbies: "Pasatiempos", dreams: "Sueños" },
+  };
+  function t(key, ...args) {
+    const value = STRINGS[LANG][key] ?? STRINGS.en[key];
+    return typeof value === "function" ? value(...args) : value;
+  }
+  document.title = t("pageTitle");
+  for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = t(node.dataset.i18n);
+  for (const node of document.querySelectorAll("[data-i18n-label]")) node.setAttribute("aria-label", t(node.dataset.i18nLabel));
+
   // Icons drawn like the app's SF Symbols (Material Icons shapes, Apache 2.0).
   const ICONS = {
     heart: "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",
@@ -217,13 +301,11 @@
   // Mirrors WishCategory in the app (Models.swift), in display order, then
   // All, like CategoryFilterPicker.
   const CATEGORIES = [
-    { raw: 0, title: "Would Love", icon: "heart", tone: "var(--love)" },
-    { raw: 1, title: "Would Like", icon: "up", tone: "var(--brand)" },
-    { raw: 2, title: "Don't Need", icon: "down", tone: "#8E8E93" },
+    { raw: 0, title: t("wouldLove"), icon: "heart", tone: "var(--love)" },
+    { raw: 1, title: t("wouldLike"), icon: "up", tone: "var(--brand)" },
+    { raw: 2, title: t("dontNeed"), icon: "down", tone: "#8E8E93" },
   ];
-  const ALL = { raw: null, title: "All", icon: "gift", tone: "#000000" };
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
-                  "August", "September", "October", "November", "December"];
+  const ALL = { raw: null, title: t("all"), icon: "gift", tone: "#000000" };
 
   const $ = (id) => document.getElementById(id);
   document.getElementById("app-store").href = APP_STORE_URL;
@@ -270,14 +352,14 @@
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const days = Math.round((today - then) / 86400000);
-    if (days < 1) return "Updated today";
-    if (days === 1) return "Updated yesterday";
-    if (days < 30) return `Updated ${days} days ago`;
+    if (days < 1) return t("updatedToday");
+    if (days === 1) return t("updatedYesterday");
+    if (days < 30) return t("updatedDays", days);
     if (days < 365) {
       const months = Math.min(11, Math.max(1, Math.round(days / 30.44)));
-      return months === 1 ? "Updated a month ago" : `Updated ${months} months ago`;
+      return months === 1 ? t("updatedMonth") : t("updatedMonths", months);
     }
-    return "Updated over a year ago";
+    return t("updatedYear");
   }
 
   function itemRow(item) {
@@ -305,7 +387,7 @@
     const text = el("div", "text");
     if (item.mustHave) {
       const label = el("div", "must-label");
-      label.append(icon("star"), "Must Have");
+      label.append(icon("star"), t("mustHave"));
       text.append(label);
     }
     text.append(el("div", "title", item.title));
@@ -323,7 +405,7 @@
 
   // `hidesPurchased`: purchased wishes were looked up and left out (build 20).
   function render(list, photoURL, hidesPurchased) {
-    document.title = `${list.name}'s Wish List — WishBond`;
+    document.title = t("listTitle", list.name);
     $("name").textContent = list.name;
 
     $("band").hidden = false;
@@ -339,7 +421,9 @@
 
     const match = /^(\d{2})-(\d{2})$/.exec(list.birthday || "");
     if (match) {
-      $("birthday").append(icon("cake"), `${MONTHS[Number(match[1]) - 1]} ${Number(match[2])}`);
+      // The reader's way of writing it: "December 13", "13 de diciembre".
+      const birthday = new Date(2000, Number(match[1]) - 1, Number(match[2]));
+      $("birthday").append(icon("cake"), birthday.toLocaleDateString(LOCALE, { month: "long", day: "numeric" }));
       $("birthday").hidden = false;
     }
     const updated = updatedText(list.updated);
@@ -367,8 +451,8 @@
       ul.replaceChildren(...mustHaves.map(itemRow), ...shown.map(itemRow));
       if (shown.length === 0 && mustHaves.length === 0) {
         const text = items.length === 0
-          ? (hidesPurchased && list.hiddenCount > 0 ? "Everything on this list has been purchased." : "No wishes on this list yet.")
-          : `Nothing in ${selected.title} yet.`;
+          ? (hidesPurchased && list.hiddenCount > 0 ? t("allPurchased") : t("noWishes"))
+          : t("nothingIn", selected.title);
         ul.append(el("li", "empty", text));
       }
     };
@@ -396,7 +480,8 @@
     const details = Array.isArray(list.details) ? list.details : [];
     if (details.length) {
       for (const detail of details) {
-        $("details").append(el("dt", null, detail.title), el("dd", null, detail.value));
+        const label = (detail.key && DETAIL_LABELS[LANG][detail.key]) || detail.title;
+        $("details").append(el("dt", null, label), el("dd", null, detail.value));
       }
       $("details-card").hidden = false;
     }
@@ -445,7 +530,7 @@
     // never send to this web server.
     const id = decodeURIComponent(location.hash.slice(1));
     if (!/^[a-f0-9]{32}$/.test(id)) {
-      showStatus("This link doesn't look right. Ask whoever sent it for a new one.");
+      showStatus(t("badLink"));
       return;
     }
     try {
@@ -458,14 +543,14 @@
       }
       if (!record || record.serverErrorCode) {
         showStatus(record?.serverErrorCode === "NOT_FOUND"
-          ? "This wish list isn't shared on the web anymore."
-          : "Couldn't load this wish list. Try again in a moment.");
+          ? t("notShared")
+          : t("cantLoad"));
         return;
       }
       const list = JSON.parse(record.fields.payload.value);
       // A Secret Santa copy of someone's list closes when the exchange is over.
       if (list.closesAt && new Date() >= new Date(list.closesAt)) {
-        showStatus("This list was shared for a Secret Santa that's over, so it isn't available anymore.");
+        showStatus(t("santaOver"));
         return;
       }
       // CloudKit asset URLs carry a ${f} placeholder for a file name.
@@ -484,7 +569,7 @@
       render(list, photo, purchased !== null);
     } catch (error) {
       console.error(error);
-      showStatus("Couldn't load this wish list. Check your connection and try again.");
+      showStatus(t("cantLoadOffline"));
     }
   }
 
