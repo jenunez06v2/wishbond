@@ -79,23 +79,25 @@
   <header>
     <img class="app-icon" alt="WishBond app icon" src="icon.png">
     <h1>WishBond Privacy Policy</h1>
-    <p class="meta">Effective November 26, 2026 · Josue Nunez · <a href="mailto:jenunez06@gmail.com">jenunez06@gmail.com</a></p>
+    <p class="meta">Effective December 9, 2026 · Josue Nunez · <a href="mailto:jenunez06@gmail.com">jenunez06@gmail.com</a></p>
   </header>
 
   <div class="summary">
     <strong>The short version:</strong> WishBond keeps your wish lists in
     <strong>your own iCloud account</strong>. We run no servers, collect no
     analytics, show no ads, and sell nothing to anyone. Your lists are shared
-    only with the people you choose. Two optional features use WishBond's
-    public iCloud database instead: a <strong>web link</strong> to your list
-    for people without an iPhone, and <strong>Let Friends Find You</strong>,
-    which saves a scrambled code made from your phone number. Both are off
-    until you turn them on, and you can turn them off anytime.
+    only with the people you choose. Features that work between people, such
+    as finding friends, friend requests, web links, Purchased and Reserved,
+    pitch-ins, and Secret Santa, also save small records to
+    <strong>WishBond's public iCloud database</strong>, which Apple runs.
+    Those records hold only what each feature needs, use scrambled codes in
+    place of phone numbers and email addresses, and most are deleted on their
+    own once they've done their job.
   </div>
 
   <h2>What WishBond stores, and where</h2>
-  <p>WishBond keeps only what <strong>you</strong> enter, in the private
-  iCloud database attached to <strong>your</strong> Apple Account and on your
+  <p>WishBond keeps what <strong>you</strong> enter in the private iCloud
+  database attached to <strong>your</strong> Apple Account and on your
   devices:</p>
   <ul>
     <li><strong>Profiles</strong>: a name, an optional photo, a birthday,
@@ -103,86 +105,219 @@
     hobbies, and dreams. This includes your own profile and any profiles you
     manage for family members who don't have a phone.</li>
     <li><strong>Wish items</strong>: a title, a category (Would Love, Would
-    Like, Don't Need), and an optional store link.</li>
-    <li><strong>App settings</strong>: small preferences, such as whether
-    you've seen the welcome screen, kept on your device.</li>
+    Like, Don't Need), and optionally a store link, a price, and a note.</li>
+    <li><strong>Gift checklists</strong>: the people you're buying gifts for,
+    with budgets, notes, and the gifts on each line.</li>
+    <li><strong>Account settings</strong>: your preferences, the number or
+    email you use for Let Friends Find You, your friends and the friend
+    requests you've sent, people you've blocked, what you've checked off or
+    reserved on others' lists, pitch-ins you follow, and Secret Santas you
+    organize, including each member's name and the number or email their link
+    goes to. These are kept in your private iCloud storage, so all your
+    devices agree, and on each device.</li>
   </ul>
-  <p>None of this is stored on any server we operate. We don't operate
-  any. The two optional features below are the only times anything is
-  saved outside your private iCloud database.</p>
+  <p>None of this is stored on any server we operate. We don't operate any.
+  Apart from what you share with the people you choose, the records described
+  under “WishBond's public iCloud database” below are the only things saved
+  outside your own iCloud account and devices.</p>
 
   <h2>Sharing your lists</h2>
   <p>When you share a list, WishBond uses Apple's iCloud sharing. Only the
-  people you invite can see it, and only through their own iCloud
-  accounts. Your own list is shared view-only. Lists you manage for someone
-  else can be shared with permission to make changes, if you choose that.</p>
-  <p>You can stop sharing with anyone at any time from the share screen, and
+  people you add can see it, and only through their own iCloud accounts. When
+  you add someone from your contacts, WishBond gives iCloud their phone number
+  or email so iCloud can find their account. Your own list is shared
+  view-only.</p>
+  <p>A profile you manage for someone else can have <strong>co-owners</strong>
+  you choose. They can make changes, share it view-only with others, and take
+  people off it. You can also hand a profile you manage over to its person:
+  they keep their own copy, and yours is deleted.</p>
+  <p>A gift checklist stays private unless you share it. Friends you share it
+  with can make changes, and WishBond never shows anyone the line with their
+  own name on it.</p>
+  <p>You can stop sharing with anyone at any time from Who Has My List, and
   the list leaves their device. Lists that others share with you can be
   removed from your device at any time; removing one never deletes the
   owner's copy.</p>
+
+  <h2>WishBond's public iCloud database</h2>
+  <p>Some features work between people who don't share a list, or have to stay
+  hidden from a list's owner, so they can't live in anyone's private iCloud.
+  They use WishBond's <strong>public</strong> iCloud database instead. Apple
+  stores it; we run no servers of our own. Here's how it's kept private:</p>
+  <ul>
+    <li><strong>Found by name, not by search.</strong> Each record is named
+    with a long random ID, or with a scrambled code (a one-way hash) made from
+    something only the people involved have, such as a wish's hidden ID or a
+    private link. Most records can only be fetched by their exact name: they
+    can't be listed or searched. Notes sent to a person, such as a friend
+    request or a pitch-in invite, are looked up by an address made from a
+    scrambled code of that person's iCloud account or Let Friends Find You
+    code.</li>
+    <li><strong>Hidden from the list's owner by the app.</strong> WishBond
+    never looks up what has been purchased, reserved, or pitched in on for
+    your own list. That secrecy is kept by the app; iCloud itself doesn't lock
+    these records away from you.</li>
+    <li><strong>Who saved it.</strong> iCloud marks each record with an ID for
+    the iCloud account that saved it. The ID is unique to WishBond and doesn't
+    reveal your name, number, or email. Only that account can change or delete
+    the record, so the deleting described below is done by the WishBond app of
+    whoever saved it, the next time it runs.</li>
+    <li><strong>Our access.</strong> As the app's developer, we could view
+    public database records in Apple's developer tools. We don't, and we never
+    use them for anything but the features below.</li>
+  </ul>
+  <p>What each feature saves there:</p>
+  <ul>
+    <li><strong>Let Friends Find You</strong>: a scrambled code made from your
+    phone number, and one made from your iCloud email if you add it. Nothing
+    else; see “Contacts and Let Friends Find You” below. Deleted when you turn
+    it off in Settings.</li>
+    <li><strong>Friend requests and lists sent in the app</strong>: sending a
+    friend request, accepting one, sending someone a list, asking for an
+    update or answering one, and notices about co-owners, shared gift
+    checklists, and handed-over profiles each save a short note for the person
+    it's for. A note holds your first name, the name of the list or checklist
+    it's about, the iCloud link to what's being shared (it opens only for the
+    people who were added), and on a friend request your Let Friends Find You
+    code, so the other person can tell who's asking. A hand-over also lists
+    the people who already have that profile, by first name. Your app deletes
+    each note within 30 days, most of them sooner, once they're answered.</li>
+    <li><strong>Purchased</strong>: when you check off a wish on someone
+    else's list, a record named from that wish's hidden ID, holding only when
+    it was checked off. Others who have the list see it checked off; the
+    list's owner doesn't. It stays until you uncheck it, or until the wish is
+    deleted and you answer the note about it.</li>
+    <li><strong>Reserved</strong>: when you reserve a wish, a record with your
+    first name and when the reservation starts and ends, so others who have
+    the list see who reserved it. It lasts 14 days unless you renew it, and
+    your app deletes it after it ends.</li>
+    <li><strong>Removed wishes</strong>: when a wish is deleted, a note with
+    the first names of whoever deleted it and whose list it was on, the wish's
+    title, when, and whether they got it. That's how someone who bought it or
+    is pitching in on it finds out. Deleted after 60 days.</li>
+    <li><strong>Pitch-ins</strong>: a pitch-in holds the wish's title and
+    link, the goal, and the first names of the person it's for, whoever
+    started it, and the people invited. Each pledge holds a first name and an
+    amount, and each message a first name and its text; WishBond never shows
+    them to the list's owner. Invites and news (“goal met”, “bought”) are notes to
+    each person. A pitch-in is deleted when its starter cancels it, or 30 days
+    after it's bought, and everyone's pledges and messages go with it; notes
+    are deleted after 14 days.</li>
+    <li><strong>Secret Santa</strong>: the exchange (its name, day, budget,
+    rules, the members' names as the organizer entered them, and members' web
+    links if they have one), one record per member saying who they give to,
+    named by that member's private link, and, if the organizer turned on the
+    reveal, everyone's matches, which WishBond shows only after the exchange
+    day. Each link opens that member's match and the exchange's details,
+    nothing else. Members' phone numbers and emails never go there; they stay
+    in the organizer's own iCloud settings. When you open your link, WishBond
+    notes the time, so the organizer can see you've opened it; if you attach
+    your list, a note points your Secret Santa to it. Your app deletes those
+    two notes when the Secret Santa is canceled, or 30 days after the
+    exchange day. For a member whose
+    profile the organizer manages, a copy of their list (like a web link) is
+    open to the group until the reveal or the exchange day. The organizer's
+    app deletes those copies once they close, and the exchange and its draw
+    30 days after the exchange day, or after it's canceled.</li>
+    <li><strong>Web links</strong>: see “Web links” below.</li>
+  </ul>
+  <p>So you hear about notes addressed to you, WishBond asks iCloud to notify
+  your devices when one arrives. The notification's words come from the
+  note.</p>
 
   <h2>Web links (optional)</h2>
   <p>To share a list with someone who doesn't have an iPhone, you can create a
   web link, or WishBond creates one when you text an invite to a contact who
   isn't on WishBond. This saves a read-only copy of that profile to
-  WishBond's <strong>public</strong> iCloud database: the name, photo,
-  birthday month and day (never the year), notes, More Details, and wish
-  items with their store links.</p>
+  WishBond's public iCloud database: the name, photo, birthday month and day
+  (never the year), notes, More Details, the day the list last changed, and
+  wish items with their store links, prices, and which one is the
+  must-have.</p>
   <ul>
     <li><strong>Anyone who has the link can view the copy</strong>, so share
     it only with people you'd show the list to. Each link uses a long random
     ID; copies can't be searched or listed, and the page asks search engines
     not to index it.</li>
-    <li>The copy updates as the list changes, while the link is on.</li>
+    <li>The copy updates as the list changes, while the link is on. On a
+    profile you manage, the page leaves out wishes someone has checked off as
+    purchased. Your own list's page shows everything, so it never shows you
+    what was bought for you.</li>
     <li>Turn the link off from the list's share screen, or delete the
     profile, and the copy is deleted and the link stops working.</li>
-    <li>The copy is stored by Apple's iCloud. As the app's developer, we could
-    view public database records in Apple's developer tools; we don't, and
-    we never use them for anything else.</li>
   </ul>
 
-  <h2>Contacts and Let Friends Find You (optional)</h2>
-  <p>When you share a list, you can let WishBond read your contacts to show
-  which of them are already on WishBond. <strong>Your contacts stay on your
-  iPhone.</strong> WishBond turns each contact's phone number into a
-  scrambled code (a one-way hash) on your device and asks WishBond's public
-  iCloud database which codes exist. The names and numbers themselves are
-  never uploaded or stored.</p>
-  <p>Those codes exist only for people who turn on <strong>Let Friends Find
-  You</strong> in Settings. Doing so saves one hashed code made from your
-  phone number to the public database, so friends who have your number see
-  you're on WishBond. Like any hash of a phone number, it could in principle
-  be matched back to the number by someone who already has that number.
-  Remove your number in Settings anytime and the code is deleted.</p>
-  <p>When you tap Invite or Share next to a contact, WishBond opens a
-  ready-to-send text in Messages. Nothing is sent until you send it
-  yourself.</p>
+  <h2>Contacts and Let Friends Find You</h2>
+  <p>When you add a friend, share a list, or pick people for a pitch-in or a
+  Secret Santa, you can let WishBond read your contacts to show which of them
+  are on WishBond. <strong>Your contacts stay on your device.</strong>
+  WishBond turns each contact's phone numbers and email addresses into
+  scrambled codes (one-way hashes) on your device and asks WishBond's public
+  iCloud database which codes exist. The names, numbers, and emails
+  themselves are never uploaded or stored.</p>
+  <p>Those codes exist only for people who use <strong>Let Friends Find
+  You</strong>. When you set up WishBond, it asks for your phone number, or
+  your iCloud email if you have no number, and saves one scrambled code made
+  from it to the public database, so friends who have your number or email
+  see you're on WishBond and can send you a friend request. You can add the
+  other one in Settings. Before saving it, WishBond asks iCloud whether that
+  number or email belongs to your iCloud account, so no one can claim someone
+  else's. Your number or email itself is kept only in your own iCloud
+  settings. Like any hash of a phone number or email address, the code could
+  in principle be matched back to it by someone who already has that number
+  or email. Turn Let Friends Find You off in Settings anytime and the codes
+  are deleted.</p>
+  <p>When you invite a contact who isn't on WishBond, WishBond opens a
+  ready-to-send text in Messages, or an email, and saves a friend request
+  addressed to a scrambled code made from their number or email, so it
+  reaches them if they join within 30 days. Handing a profile over to someone
+  who isn't on WishBond yet works the same way. WishBond doesn't contact
+  them; the text or email goes only when you send it yourself.</p>
 
   <h2>Photos</h2>
   <p>When you add a profile photo, you pick a single image with Apple's photo
   picker. WishBond never gets access to the rest of your photo library. The
   photo you choose is stored with that profile in your iCloud account.</p>
 
-  <h2>Store links</h2>
-  <p>Store links you add to wish items are saved as text. WishBond doesn't
-  contact those websites; a link opens in your browser only when you tap
-  it, and from then on that website's own privacy policy applies.</p>
+  <h2>Store links and pages</h2>
+  <p>Store links you add to wish items are saved as text with the wish. To
+  show a picture of the product, WishBond loads the store's page from your
+  device once and keeps the picture on your device. When you paste a link
+  into Add Item, or import a wish list from a link, WishBond reads that page
+  from your device to fill in the name and price. Like any visit to a
+  website, the store sees a request from your device; WishBond sends it
+  nothing about you. Names are tidied up on your device, by Apple's
+  on-device model when Apple Intelligence is on.</p>
+  <p>When you share a page to WishBond from Safari, WishBond reads that page,
+  and on some stores the cart you have open there, on your device, and offers
+  what it finds. Nothing is added until you choose.</p>
+  <p>A link opens in your browser only when you tap it, and from then on that
+  website's own privacy policy applies.</p>
+
+  <h2>Reporting and blocking</h2>
+  <p>If you report something someone sent you, WishBond opens an email to us
+  with what you're reporting: what kind of thing it is, who sent it, what
+  they wrote, and a reference to the record. Nothing is sent until you send
+  the email, and we use it only to look into the report. If you block
+  someone, WishBond keeps that in your own iCloud settings and stops showing
+  you what they send. They aren't told.</p>
 
   <h2>What we don't do</h2>
   <ul>
     <li><strong>No developer access to your lists.</strong> Your data syncs
     directly between your devices, your iCloud account, and the people you
     share with, using Apple's frameworks. We have no ability to read it. The
-    only exceptions are the optional web copies and hashed phone codes
-    described above.</li>
+    only exceptions are the public database records described above.</li>
     <li><strong>No accounts.</strong> There's nothing to sign up for. WishBond
     uses the iCloud account already on your iPhone.</li>
     <li><strong>No analytics or tracking.</strong> WishBond contains no
     analytics SDKs, no advertising, no trackers, and no third-party code that
     sends data anywhere.</li>
+    <li><strong>No payment details.</strong> Tips go through Apple. If you
+    leave one, Apple handles the payment, and we never see your payment
+    details.</li>
     <li><strong>No selling or sharing of data.</strong> We never sell or share
-    anything, and we don't use web copies or phone codes for any purpose
-    beyond the features above.</li>
+    anything, and we don't use public database records for any purpose beyond
+    the features above.</li>
   </ul>
 
   <h2>Encryption</h2>
@@ -190,24 +325,31 @@
   Apple's iCloud infrastructure. If you turn on <strong>Advanced Data
   Protection</strong> for your Apple Account (Settings → your name → iCloud →
   Advanced Data Protection), more of your iCloud data becomes end-to-end
-  encrypted. Apple's own documentation describes which data that covers.</p>
+  encrypted. Apple's own documentation describes which data that covers.
+  Records in WishBond's public iCloud database are encrypted in transit and
+  at rest too, but not end-to-end, even with Advanced Data Protection.</p>
 
   <h2>Your controls</h2>
   <ul>
-    <li><strong>Edit or delete</strong> any wish item or profile you've
-    created, at any time.</li>
+    <li><strong>Edit or delete</strong> any wish item, profile, or gift
+    checklist you've created, at any time.</li>
     <li><strong>Stop sharing</strong> a list, or remove a person from it, at
-    any time.</li>
+    any time from Who Has My List.</li>
     <li><strong>Remove</strong> a list someone shared with you by swiping it in
     Friends.</li>
+    <li><strong>Undo what you've marked</strong> on others' lists: uncheck
+    Purchased, end a reservation, or change or withdraw a pledge.</li>
     <li><strong>Turn off a web link</strong> from the list's share screen.</li>
-    <li><strong>Remove your number</strong> from Let Friends Find You in
-    Settings.</li>
+    <li><strong>Turn off Let Friends Find You</strong> in Settings.</li>
+    <li><strong>Remove Me from WishBond</strong> in Settings takes you out of
+    the friend finder, turns off your web links, and takes back friend
+    requests you've sent.</li>
     <li><strong>Contacts access</strong> can be turned off anytime in
     Settings → Apps → WishBond.</li>
-    <li><strong>Remove everything</strong> by deleting the app and then
-    deleting WishBond's data in Settings → your name → iCloud → Manage Account
-    Storage.</li>
+    <li><strong>Remove everything</strong> by using Remove Me from WishBond,
+    then deleting the app and WishBond's data in Settings → your name → iCloud
+    → Manage Account Storage. Other records you saved in the public database
+    are deleted on the schedules described above.</li>
   </ul>
 
   <h2>Contacting us</h2>
@@ -218,8 +360,10 @@
   <p>WishBond is not directed at children under 13, and we don't knowingly
   collect information from children. A parent may create a profile for a child, such as a
   birthday and a wish list. That profile lives in the parent's own iCloud
-  account and is shared only with the people the parent chooses (including
-  through a web link, if the parent creates one).</p>
+  account and is shared only with the people the parent chooses. The child's
+  name can also appear in the public database records described above, such
+  as a web link the parent creates or a pitch-in on one of the child's
+  wishes.</p>
 
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the new version will be posted at this address
@@ -235,58 +379,178 @@
   <header>
     <img class="app-icon" alt="Ícono de la app WishBond" src="icon.png">
     <h1>Política de privacidad de WishBond</h1>
-    <p class="meta">Vigente desde el 26 de noviembre de 2026 · Josue Nunez · <a href="mailto:jenunez06@gmail.com">jenunez06@gmail.com</a></p>
+    <p class="meta">Vigente desde el 9 de diciembre de 2026 · Josue Nunez · <a href="mailto:jenunez06@gmail.com">jenunez06@gmail.com</a></p>
   </header>
 
   <div class="summary">
     <strong>En pocas palabras:</strong> WishBond guarda tus listas de deseos en
     <strong>tu propia cuenta de iCloud</strong>. No tenemos servidores, no
     recopilamos datos de uso, no mostramos anuncios y no le vendemos nada a
-    nadie. Tus listas solo se comparten con las personas que tú eliges. Dos
-    funciones opcionales usan en su lugar la base de datos pública de iCloud
-    de WishBond: un <strong>enlace web</strong> a tu lista para personas sin
-    iPhone, y <strong>Que tus amigos te encuentren</strong>, que guarda un
-    código cifrado hecho a partir de tu número de teléfono. Las dos están
-    desactivadas hasta que las actives, y puedes desactivarlas cuando quieras.
+    nadie. Tus listas solo se comparten con las personas que tú eliges. Las
+    funciones que conectan a varias personas, como encontrar amigos, las
+    solicitudes de amistad, los enlaces web, Comprado y Reservado, las colectas
+    y el Amigo Secreto, también guardan registros pequeños en la <strong>base
+    de datos pública de iCloud de WishBond</strong>, que maneja Apple. Esos
+    registros guardan solo lo que cada función necesita, usan códigos cifrados
+    en lugar de números de teléfono y correos, y la mayoría se eliminan solos
+    cuando ya cumplieron su función.
   </div>
 
   <h2>Qué guarda WishBond y dónde</h2>
-  <p>WishBond guarda solo lo que <strong>tú</strong> escribes, en la base de
-  datos privada de iCloud vinculada a <strong>tu</strong> cuenta de Apple y en
-  tus dispositivos:</p>
+  <p>WishBond guarda lo que <strong>tú</strong> escribes en la base de datos
+  privada de iCloud vinculada a <strong>tu</strong> cuenta de Apple y en tus
+  dispositivos:</p>
   <ul>
     <li><strong>Perfiles</strong>: un nombre, una foto opcional, un
     cumpleaños, notas libres y detalles opcionales como color, deporte o libro
     favorito, pasatiempos y sueños. Esto incluye tu propio perfil y los
     perfiles que administras para familiares que no tienen teléfono.</li>
     <li><strong>Deseos</strong>: un título, una categoría (Me encantaría, Me
-    gustaría, No lo necesito) y un enlace opcional a una tienda.</li>
-    <li><strong>Ajustes de la app</strong>: preferencias pequeñas, como si ya
-    viste la pantalla de bienvenida, guardadas en tu dispositivo.</li>
+    gustaría, No lo necesito) y, si quieres, un enlace a una tienda, un precio
+    y una nota.</li>
+    <li><strong>Listas de regalos</strong>: las personas a quienes les vas a
+    regalar, con presupuestos, notas y los regalos de cada una.</li>
+    <li><strong>Configuración de tu cuenta</strong>: tus preferencias, el
+    número o correo que usas en “Que tus amigos te encuentren”, tus amigos y
+    las solicitudes de amistad que enviaste, las personas que bloqueaste, lo
+    que marcaste como comprado o reservaste en listas de otros, las colectas
+    que sigues y los Amigos Secretos que organizas, con el nombre de cada
+    participante y el número o correo al que va su enlace. Todo esto se guarda
+    en tu almacenamiento privado de iCloud, para que todos tus dispositivos
+    coincidan, y en cada dispositivo.</li>
   </ul>
-  <p>Nada de esto se guarda en un servidor nuestro. No tenemos ninguno. Las
-  dos funciones opcionales de abajo son las únicas veces en que algo se
-  guarda fuera de tu base de datos privada de iCloud.</p>
+  <p>Nada de esto se guarda en un servidor nuestro. No tenemos ninguno. Fuera
+  de lo que compartes con las personas que eliges, los registros que se
+  describen abajo en “La base de datos pública de iCloud de WishBond” son lo
+  único que se guarda fuera de tu cuenta de iCloud y tus dispositivos.</p>
 
   <h2>Compartir tus listas</h2>
   <p>Cuando compartes una lista, WishBond usa la función de compartir de
-  iCloud de Apple. Solo las personas que invitas pueden verla, y solo con sus
-  propias cuentas de iCloud. Tu propia lista se comparte solo para ver. Las
-  listas que administras para otra persona se pueden compartir con permiso
-  para hacer cambios, si así lo eliges.</p>
+  iCloud de Apple. Solo las personas que agregas pueden verla, y solo con sus
+  propias cuentas de iCloud. Cuando agregas a alguien de tus contactos,
+  WishBond le da a iCloud su número de teléfono o su correo, para que iCloud
+  encuentre su cuenta. Tu propia lista se comparte solo para ver.</p>
+  <p>Un perfil que administras para otra persona puede tener
+  <strong>coadministradores</strong> que tú eliges. Pueden hacer cambios,
+  compartirlo solo para ver con otras personas y quitar a personas de él.
+  También puedes entregarle un perfil que administras a la persona de ese
+  perfil: ella se queda con su propia copia, y la tuya se elimina.</p>
+  <p>Una lista de regalos es solo tuya, a menos que la compartas. Los amigos
+  con quienes la compartes pueden hacer cambios, y WishBond nunca le muestra a
+  nadie la parte de la lista que lleva su propio nombre.</p>
   <p>Puedes dejar de compartir con cualquier persona en cualquier momento
-  desde la pantalla de compartir, y la lista desaparece de su dispositivo. Las
+  desde Quién tiene mi lista, y la lista desaparece de su dispositivo. Las
   listas que otros comparten contigo se pueden quitar de tu dispositivo en
   cualquier momento; quitar una nunca elimina la copia de su dueño.</p>
+
+  <h2>La base de datos pública de iCloud de WishBond</h2>
+  <p>Algunas funciones se usan entre personas que no comparten una lista, o
+  tienen que mantenerse ocultas del dueño de una lista, así que no pueden
+  vivir en el iCloud privado de nadie. Por eso usan la base de datos
+  <strong>pública</strong> de iCloud de WishBond. La guarda Apple; nosotros no
+  tenemos servidores propios. Así se mantiene privada:</p>
+  <ul>
+    <li><strong>Se encuentran por nombre, no por búsqueda.</strong> Cada
+    registro tiene como nombre un identificador largo y aleatorio, o un código
+    cifrado (un hash de un solo sentido) hecho a partir de algo que solo
+    tienen las personas involucradas, como el identificador oculto de un deseo
+    o un enlace privado. La mayoría de los registros solo se pueden obtener
+    con su nombre exacto: no se pueden listar ni buscar. Los avisos para una
+    persona, como una solicitud de amistad o una invitación a una colecta, se
+    buscan por una dirección hecha a partir de un código cifrado de su cuenta
+    de iCloud o de su código de “Que tus amigos te encuentren”.</li>
+    <li><strong>La app los oculta del dueño de la lista.</strong> WishBond
+    nunca busca lo que se compró, se reservó o tiene una colecta en tu propia
+    lista. Ese secreto lo guarda la app; iCloud en sí no te bloquea el acceso
+    a esos registros.</li>
+    <li><strong>Quién lo guardó.</strong> iCloud marca cada registro con un
+    identificador de la cuenta de iCloud que lo guardó. Ese identificador es
+    exclusivo de WishBond y no revela tu nombre, tu número ni tu correo. Solo
+    esa cuenta puede cambiar o eliminar el registro, así que lo elimina, como
+    se describe abajo, la app de WishBond de quien lo guardó, la próxima vez
+    que se ejecuta.</li>
+    <li><strong>Nuestro acceso.</strong> Como desarrollador de la app,
+    podríamos ver los registros de la base de datos pública en las
+    herramientas para desarrolladores de Apple. No lo hacemos, y nunca los
+    usamos para nada más que las funciones de abajo.</li>
+  </ul>
+  <p>Lo que cada función guarda ahí:</p>
+  <ul>
+    <li><strong>Que tus amigos te encuentren</strong>: un código cifrado hecho
+    a partir de tu número de teléfono, y otro hecho a partir de tu correo de
+    iCloud si lo agregas. Nada más; consulta la sección de contactos más
+    abajo. Se eliminan cuando lo desactivas en Configuración.</li>
+    <li><strong>Solicitudes de amistad y listas enviadas en la app</strong>:
+    cuando envías una solicitud de amistad, aceptas una, le envías una lista a
+    alguien, pides una actualización o respondes a un pedido, o hay un aviso
+    sobre coadministradores, listas de regalos compartidas o perfiles
+    entregados, se guarda un aviso breve para la persona a quien va. El aviso
+    lleva tu primer nombre, el nombre de la lista de la que se trata, el
+    enlace de iCloud a lo que se comparte (solo se abre para las personas que
+    se agregaron) y, en una solicitud de amistad, tu código de “Que tus amigos
+    te encuentren”, para que la otra persona sepa quién se la envía. Una
+    entrega también nombra, por su primer nombre, a las personas que ya tienen
+    ese perfil. Tu app elimina cada aviso en un plazo de 30 días, y la mayoría
+    antes, cuando ya tienen respuesta.</li>
+    <li><strong>Comprado</strong>: cuando marcas como comprado un deseo en la
+    lista de otra persona, se guarda un registro con un nombre hecho a partir
+    del identificador oculto de ese deseo, que solo dice cuándo se marcó. Los
+    demás que tienen la lista lo ven marcado; el dueño de la lista no. Se
+    queda hasta que lo desmarcas, o hasta que el deseo se elimina y respondes
+    al aviso sobre eso.</li>
+    <li><strong>Reservado</strong>: cuando reservas un deseo, se guarda un
+    registro con tu primer nombre y cuándo empieza y termina la reserva, para
+    que los demás que tienen la lista vean quién lo reservó. Dura 14 días, a
+    menos que la renueves, y tu app la elimina cuando termina.</li>
+    <li><strong>Deseos eliminados</strong>: cuando se elimina un deseo, se
+    guarda un aviso con el primer nombre de quien lo eliminó y de la persona
+    dueña de la lista, el título del deseo, cuándo pasó y si ya lo tiene. Así
+    se entera quien lo compró o está cooperando para regalarlo. Se elimina
+    después de 60 días.</li>
+    <li><strong>Colectas</strong>: una colecta guarda el título y el enlace
+    del deseo, la meta y los primeros nombres de la persona a quien va el
+    regalo, de quien la inició y de las personas invitadas. Cada aporte guarda
+    un primer nombre y una cantidad, y cada mensaje un primer nombre y su
+    texto; WishBond nunca se los muestra al dueño de la lista. Las
+    invitaciones y las
+    novedades (“se alcanzó la meta”, “ya se compró”) son avisos para cada
+    persona. Una colecta se elimina cuando quien la inició la cancela, o 30
+    días después de que se compra, y con ella los aportes y mensajes de todos;
+    los avisos se eliminan después de 14 días.</li>
+    <li><strong>Amigo Secreto</strong>: el intercambio (su nombre, día,
+    presupuesto, reglas, los nombres de los participantes como los escribió
+    quien lo organiza y sus enlaces web si tienen uno), un registro por
+    participante que dice a quién le toca regalar, nombrado con el enlace
+    privado de esa persona, y, si quien lo organiza activó la revelación, a
+    quién le tocó cada participante, que WishBond muestra solo después del día
+    del intercambio. Cada enlace abre a quién le tocó a esa persona y los
+    detalles del intercambio, nada más. Los números de teléfono y correos de
+    los participantes nunca se guardan ahí: se quedan en la configuración de
+    iCloud de quien lo organiza. Cuando abres tu enlace, WishBond anota la
+    hora, para que quien lo organiza vea que lo abriste; si agregas tu lista,
+    un aviso lleva a tu amigo secreto a ella. Tu app elimina esos dos avisos
+    cuando se cancela el Amigo Secreto, o 30 días después del día del
+    intercambio. Para un participante cuyo perfil
+    administra quien lo organiza, una copia de su lista (como un enlace web)
+    está abierta para el grupo hasta la revelación o el día del intercambio.
+    La app de quien lo organiza elimina esas copias cuando se cierran, y el
+    intercambio y su sorteo 30 días después del día del intercambio o de una
+    cancelación.</li>
+    <li><strong>Enlaces web</strong>: consulta “Enlaces web” abajo.</li>
+  </ul>
+  <p>Para que te enteres de los avisos para ti, WishBond le pide a iCloud que
+  le avise a tus dispositivos cuando llega uno. Las palabras de la
+  notificación vienen del aviso.</p>
 
   <h2>Enlaces web (opcional)</h2>
   <p>Para compartir una lista con alguien que no tiene iPhone, puedes crear
   un enlace web, o WishBond crea uno cuando le mandas una invitación por
   mensaje a un contacto que no está en WishBond. Esto guarda una copia de
-  solo lectura de ese perfil en la base de datos <strong>pública</strong> de
-  iCloud de WishBond: el nombre, la foto, el mes y el día del cumpleaños
-  (nunca el año), las notas, Más detalles y los deseos con sus enlaces a
-  tiendas.</p>
+  solo lectura de ese perfil en la base de datos pública de iCloud de
+  WishBond: el nombre, la foto, el mes y el día del cumpleaños (nunca el
+  año), las notas, Más detalles, el día en que la lista cambió por última vez
+  y los deseos con sus enlaces a tiendas, sus precios y cuál está marcado
+  como Debo tener.</p>
   <ul>
     <li><strong>Cualquiera que tenga el enlace puede ver la copia</strong>, así
     que compártelo solo con personas a quienes les mostrarías la lista. Cada
@@ -294,34 +558,43 @@
     buscar ni listar, y la página les pide a los buscadores que no la
     indexen.</li>
     <li>La copia se actualiza cuando la lista cambia, mientras el enlace esté
-    activado.</li>
+    activado. En un perfil que administras, la página no muestra los deseos
+    que alguien marcó como comprados. La página de tu propia lista muestra
+    todo, para que nunca te muestre lo que te compraron.</li>
     <li>Desactiva el enlace desde la pantalla de compartir de la lista, o
     elimina el perfil, y la copia se elimina y el enlace deja de
     funcionar.</li>
-    <li>La copia la guarda iCloud de Apple. Como desarrollador de la app,
-    podríamos ver los registros de la base de datos pública en las
-    herramientas para desarrolladores de Apple; no lo hacemos, y nunca los
-    usamos para nada más.</li>
   </ul>
 
-  <h2>Contactos y Que tus amigos te encuentren (opcional)</h2>
-  <p>Cuando compartes una lista, puedes dejar que WishBond lea tus contactos
+  <h2>Contactos y Que tus amigos te encuentren</h2>
+  <p>Cuando agregas a un amigo, compartes una lista o eliges personas para
+  una colecta o un Amigo Secreto, puedes dejar que WishBond lea tus contactos
   para mostrar cuáles ya están en WishBond. <strong>Tus contactos se quedan
-  en tu iPhone.</strong> WishBond convierte el número de teléfono de cada
-  contacto en un código cifrado (un hash de un solo sentido) en tu
-  dispositivo y le pregunta a la base de datos pública de iCloud de WishBond
-  qué códigos existen. Los nombres y números en sí nunca se suben ni se
-  guardan.</p>
-  <p>Esos códigos solo existen para las personas que activan <strong>Que tus
-  amigos te encuentren</strong> en Configuración. Al hacerlo, se guarda en la
-  base de datos pública un código cifrado hecho a partir de tu número de
-  teléfono, para que los amigos que tienen tu número vean que estás en
-  WishBond. Como cualquier hash de un número de teléfono, en principio
-  alguien que ya tiene ese número podría relacionarlo con él. Quita tu número
-  en Configuración cuando quieras y el código se elimina.</p>
-  <p>Cuando tocas Invitar o Compartir junto a un contacto, WishBond abre en
-  Mensajes un mensaje listo para enviar. No se envía nada hasta que tú lo
-  envíes.</p>
+  en tu dispositivo.</strong> WishBond convierte los números de teléfono y
+  correos de cada contacto en códigos cifrados (hashes de un solo sentido) en
+  tu dispositivo y le pregunta a la base de datos pública de iCloud de
+  WishBond qué códigos existen. Los nombres, números y correos en sí nunca se
+  suben ni se guardan.</p>
+  <p>Esos códigos solo existen para las personas que usan <strong>Que tus
+  amigos te encuentren</strong>. Cuando configuras WishBond, te pide tu
+  número de teléfono, o tu correo de iCloud si no tienes número, y guarda en
+  la base de datos pública un código cifrado hecho a partir de él, para que
+  los amigos que tienen tu número o tu correo vean que estás en WishBond y
+  puedan enviarte una solicitud de amistad. Puedes agregar el otro en
+  Configuración. Antes de guardarlo, WishBond le pregunta a iCloud si ese
+  número o correo pertenece a tu cuenta de iCloud, para que nadie pueda usar
+  el de otra persona. Tu número o correo en sí se guarda solo en tu propia
+  configuración de iCloud. Como cualquier hash de un número de teléfono o de
+  un correo, en principio alguien que ya tiene ese número o correo podría
+  relacionar el código con él. Desactiva “Que tus amigos te encuentren” en
+  Configuración cuando quieras y los códigos se eliminan.</p>
+  <p>Cuando invitas a un contacto que no está en WishBond, WishBond abre en
+  Mensajes un mensaje listo para enviar, o un correo, y guarda una solicitud
+  de amistad dirigida a un código cifrado hecho a partir de su número o su
+  correo, para que le llegue si se une en los próximos 30 días. Entregarle un
+  perfil a alguien que todavía no está en WishBond funciona igual. WishBond
+  no se comunica con esa persona; el mensaje o el correo solo se envía cuando
+  tú lo envías.</p>
 
   <h2>Fotos</h2>
   <p>Cuando agregas una foto de perfil, eliges una sola imagen con el
@@ -329,26 +602,48 @@
   fototeca. La foto que eliges se guarda con ese perfil en tu cuenta de
   iCloud.</p>
 
-  <h2>Enlaces a tiendas</h2>
-  <p>Los enlaces a tiendas que agregas a tus deseos se guardan como texto.
-  WishBond no se comunica con esos sitios; un enlace se abre en tu navegador
-  solo cuando lo tocas, y desde ese momento aplica la política de privacidad
-  de ese sitio.</p>
+  <h2>Enlaces y páginas de tiendas</h2>
+  <p>Los enlaces a tiendas que agregas a tus deseos se guardan como texto con
+  el deseo. Para mostrar una foto del producto, WishBond carga la página de
+  la tienda desde tu dispositivo una vez y guarda la foto en tu dispositivo.
+  Cuando pegas un enlace en Agregar artículo, o importas una lista de deseos
+  desde un enlace, WishBond lee esa página desde tu dispositivo para
+  completar el nombre y el precio. Como en cualquier visita a un sitio web,
+  la tienda recibe una solicitud desde tu dispositivo; WishBond no le envía
+  nada sobre ti. Los nombres se ajustan en tu dispositivo, con el modelo de
+  Apple en el dispositivo cuando Apple Intelligence está activado.</p>
+  <p>Cuando compartes una página con WishBond desde Safari, WishBond lee esa
+  página, y en algunas tiendas el carrito que tienes abierto ahí, en tu
+  dispositivo, y te ofrece lo que encuentra. No se agrega nada hasta que tú
+  lo eliges.</p>
+  <p>Un enlace se abre en tu navegador solo cuando lo tocas, y desde ese
+  momento aplica la política de privacidad de ese sitio.</p>
+
+  <h2>Reportar y bloquear</h2>
+  <p>Si reportas algo que alguien te envió, WishBond abre un correo para
+  nosotros con lo que estás reportando: qué tipo de cosa es, quién la envió,
+  qué escribió y una referencia al registro. No se envía nada hasta que tú
+  envíes el correo, y lo usamos solo para revisar el reporte. Si bloqueas a
+  alguien, WishBond lo guarda en tu propia configuración de iCloud y deja de
+  mostrarte lo que esa persona envía. No se le avisa.</p>
 
   <h2>Lo que no hacemos</h2>
   <ul>
     <li><strong>No tenemos acceso a tus listas.</strong> Tus datos se
     sincronizan directamente entre tus dispositivos, tu cuenta de iCloud y las
     personas con quienes compartes, usando las herramientas de Apple. No
-    tenemos forma de leerlos. Las únicas excepciones son las copias web y los
-    códigos de teléfono cifrados opcionales descritos arriba.</li>
+    tenemos forma de leerlos. Las únicas excepciones son los registros de la
+    base de datos pública descritos arriba.</li>
     <li><strong>Sin cuentas.</strong> No hay que registrarse. WishBond usa la
     cuenta de iCloud que ya está en tu iPhone.</li>
     <li><strong>Sin análisis ni rastreo.</strong> WishBond no contiene SDK de
     análisis, publicidad, rastreadores ni código de terceros que envíe datos a
     ningún lado.</li>
+    <li><strong>Sin datos de pago.</strong> Las propinas pasan por Apple. Si
+    dejas una, Apple se encarga del pago y nunca vemos tus datos de
+    pago.</li>
     <li><strong>No vendemos ni compartimos datos.</strong> Nunca vendemos ni
-    compartimos nada, y no usamos las copias web ni los códigos de teléfono
+    compartimos nada, y no usamos los registros de la base de datos pública
     para nada más que las funciones de arriba.</li>
   </ul>
 
@@ -358,25 +653,35 @@
   avanzada de datos</strong> en tu cuenta de Apple (Configuración → tu nombre
   → iCloud → Protección avanzada de datos), más de tus datos de iCloud quedan
   cifrados de extremo a extremo. La documentación de Apple explica qué datos
-  cubre.</p>
+  cubre. Los registros de la base de datos pública de iCloud de WishBond
+  también están cifrados en tránsito y en reposo, pero no de extremo a
+  extremo, ni siquiera con la Protección avanzada de datos.</p>
 
   <h2>Lo que tú controlas</h2>
   <ul>
-    <li><strong>Editar o eliminar</strong> cualquier deseo o perfil que hayas
-    creado, en cualquier momento.</li>
+    <li><strong>Editar o eliminar</strong> cualquier deseo, perfil o lista de
+    regalos que hayas creado, en cualquier momento.</li>
     <li><strong>Dejar de compartir</strong> una lista, o quitar a una persona,
-    en cualquier momento.</li>
+    en cualquier momento desde Quién tiene mi lista.</li>
     <li><strong>Quitar</strong> una lista que alguien compartió contigo
     deslizándola en Amigos.</li>
+    <li><strong>Deshacer lo que marcaste</strong> en listas de otros:
+    desmarcar Comprado, quitar una reserva, o cambiar o retirar un
+    aporte.</li>
     <li><strong>Desactivar un enlace web</strong> desde la pantalla de
     compartir de la lista.</li>
-    <li><strong>Quitar tu número</strong> de Que tus amigos te encuentren en
+    <li><strong>Desactivar “Que tus amigos te encuentren”</strong> en
     Configuración.</li>
+    <li><strong>Quitarme de WishBond</strong>, en Configuración, te saca del
+    buscador de amigos, desactiva tus enlaces web y retira las solicitudes de
+    amistad que enviaste.</li>
     <li><strong>El acceso a Contactos</strong> se puede desactivar cuando
     quieras en Configuración → Apps → WishBond.</li>
-    <li><strong>Quitar todo</strong> eliminando la app y luego eliminando los
-    datos de WishBond en Configuración → tu nombre → iCloud → Administrar
-    almacenamiento de la cuenta.</li>
+    <li><strong>Quitar todo</strong> usando Quitarme de WishBond, y luego
+    eliminando la app y los datos de WishBond en Configuración → tu nombre →
+    iCloud → Administrar almacenamiento de la cuenta. Los demás registros que
+    guardaste en la base de datos pública se eliminan en los plazos descritos
+    arriba.</li>
   </ul>
 
   <h2>Cómo contactarnos</h2>
@@ -388,8 +693,10 @@
   información de menores a sabiendas. Un padre o una madre puede crear un
   perfil para un hijo o una hija, como un cumpleaños y una lista de deseos.
   Ese perfil vive en la propia cuenta de iCloud del padre o la madre y solo
-  se comparte con las personas que elija (incluso mediante un enlace web, si
-  crea uno).</p>
+  se comparte con las personas que elija. El nombre del menor también puede
+  aparecer en los registros de la base de datos pública descritos arriba,
+  como un enlace web que cree el padre o la madre o una colecta para uno de
+  sus deseos.</p>
 
   <h2>Cambios a esta política</h2>
   <p>Si esta política cambia, la nueva versión se publicará en esta dirección
