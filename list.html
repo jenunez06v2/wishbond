@@ -52,11 +52,12 @@
   }
   .band.no-photo { height: 13rem; display: flex; align-items: center; justify-content: center; }
   .band.no-photo::after { display: none; }
+  /* No photo: the person's initials as a big faint watermark, like the
+     app's photo band (build 26). */
   .initial {
-    width: 104px; height: 104px; border-radius: 50%;
-    background: rgba(255,255,255,.18);
-    color: #FFFFFF; font-size: 2.8rem; font-weight: 600;
-    display: flex; align-items: center; justify-content: center;
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    font-size: 9.5rem; font-weight: 800; line-height: 1; letter-spacing: -.04em;
+    color: rgba(255,255,255,.2); white-space: nowrap; user-select: none;
   }
   header { position: relative; text-align: center; margin-top: -2.6rem; }
   .band.no-photo + main header { margin-top: 1rem; }
@@ -306,8 +307,8 @@
     open: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.5 12.5h-1.6V10.7l-5 5-1.1-1.1 5-5H9.5V8h6v6.5z",
   };
 
-  // Mirrors WishCategory in the app (Models.swift), in display order, then
-  // All, like CategoryFilterPicker.
+  // Mirrors WishCategory in the app (Models.swift), in display order. All
+  // comes first, like CategoryFilterPicker (build 25).
   const CATEGORIES = [
     { raw: 0, title: t("wouldLove"), icon: "heart", tone: "var(--love)" },
     { raw: 1, title: t("wouldLike"), icon: "up", tone: "var(--brand)" },
@@ -443,7 +444,11 @@
       $("photo").hidden = false;
     } else {
       $("band").classList.add("no-photo");
-      $("initial").textContent = (list.name || "?").trim().charAt(0).toUpperCase();
+      // First letters of the first and last words, like the app.
+      const words = (list.name || "").trim().split(/\s+/).filter(Boolean);
+      const letters = [words[0], words.length > 1 ? words[words.length - 1] : null]
+        .filter(Boolean).map((word) => Array.from(word)[0]);
+      $("initial").textContent = letters.join("").toUpperCase() || "?";
       $("initial").hidden = false;
     }
 
@@ -466,10 +471,13 @@
     $("purchased-note").hidden = !hidesPurchased;
     $("affiliate-note").hidden = !(AMAZON_TAG || SKIMLINKS_ID);
     const mustHaves = items.filter((item) => item.mustHave);
-    const rest = items.filter((item) => !item.mustHave);
+    // All goes Would Love, Would Like, Don't Need, like the app (build 26);
+    // the sort is stable, so each keeps its own order.
+    const rest = items.filter((item) => !item.mustHave)
+      .sort((a, b) => (a.category ?? 99) - (b.category ?? 99));
 
-    // Opens on Would Love, like the app, unless it has nothing in it.
-    let selected = rest.some((item) => item.category === 0) || items.length === 0 ? CATEGORIES[0] : ALL;
+    // Opens on All, like the app (build 25).
+    let selected = ALL;
     const chips = $("chips");
     const show = () => {
       for (const chip of chips.children) {
@@ -485,7 +493,7 @@
         ul.append(el("li", "empty", text));
       }
     };
-    for (const category of [...CATEGORIES, ALL]) {
+    for (const category of [ALL, ...CATEGORIES]) {
       const chip = el("button", "chip");
       chip.type = "button";
       chip.category = category;
