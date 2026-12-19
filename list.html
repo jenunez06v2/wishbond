@@ -164,6 +164,7 @@
       <span id="updated" hidden></span>
     </div>
     <p class="purchased-note" id="purchased-note" data-i18n="purchasedNote" hidden>This list doesn't show anything already purchased.</p>
+    <p class="purchased-note" id="owner-note" data-i18n="ownerNote" hidden>This is your whole list. Friends don't see what's already been purchased.</p>
     <p class="purchased-note" id="affiliate-note" data-i18n="affiliateNote" hidden>WishBond may earn a commission from purchases made through store links. As an Amazon Associate, WishBond earns from qualifying purchases.</p>
     <section class="card" id="wishes">
       <div class="chips" id="chips" role="group" aria-label="Show" data-i18n-label="show"></div>
@@ -226,6 +227,7 @@
       listTitle: (name) => `${name}'s Wish List — WishBond`,
       loading: "Loading the wish list…",
       purchasedNote: "This list doesn't show anything already purchased.",
+      ownerNote: "This is your whole list. Friends don't see what's already been purchased.",
       affiliateNote: "WishBond may earn a commission from purchases made through store links. As an Amazon Associate, WishBond earns from qualifying purchases.",
       show: "Show",
       notes: "Notes",
@@ -255,6 +257,7 @@
       listTitle: (name) => `Lista de deseos de ${name} — WishBond`,
       loading: "Cargando la lista de deseos…",
       purchasedNote: "Esta lista no muestra lo que ya se compró.",
+      ownerNote: "Esta es tu lista completa. Tus amigos no ven lo que ya se compró.",
       affiliateNote: "WishBond puede ganar una comisión por las compras hechas a través de los enlaces a tiendas. Como Afiliado de Amazon, WishBond gana por las compras que califican.",
       show: "Mostrar",
       notes: "Notas",
@@ -433,7 +436,8 @@
   }
 
   // `hidesPurchased`: purchased wishes were looked up and left out (build 20).
-  function render(list, photoURL, hidesPurchased) {
+  // `isOwner`: the list's owner is looking, and sees everything (build 29).
+  function render(list, photoURL, hidesPurchased, isOwner) {
     document.title = t("listTitle", list.name);
     $("name").textContent = list.name;
 
@@ -469,6 +473,7 @@
 
     const items = Array.isArray(list.items) ? list.items : [];
     $("purchased-note").hidden = !hidesPurchased;
+    $("owner-note").hidden = !isOwner;
     $("affiliate-note").hidden = !(AMAZON_TAG || SKIMLINKS_ID);
     const mustHaves = items.filter((item) => item.mustHave);
     // All goes Would Love, Would Like, Don't Need, like the app (build 26);
@@ -562,14 +567,37 @@
     return found;
   }
 
+  // The list's owner sees everything (build 29, owner: "i rather prevent
+  // duplicates than prevent me from seeing my own items"). Every list hides
+  // what's been purchased, the owner's own too, so the app opens the owner's
+  // own list as list.html#<id>&me. This browser is then remembered as the
+  // owner's for that list, so a later visit from a text or an email shows
+  // everything too. "&me" comes out of the address bar at once, so a link
+  // copied from here is the plain one. For the owner, purchases are never
+  // looked up at all.
+  function isOwnersBrowser(id, flags) {
+    const key = `wishbond.owner.${id}`;
+    let isOwner = flags.includes("me");
+    try {
+      if (isOwner) localStorage.setItem(key, "1");
+      else isOwner = localStorage.getItem(key) === "1";
+    } catch (error) {
+      // Storage refused (private browsing): this visit only.
+    }
+    if (flags.length) history.replaceState(null, "", `${location.pathname}${location.search}#${id}`);
+    return isOwner;
+  }
+
   async function load() {
     // The list ID rides in the URL fragment (list.html#<id>), which browsers
-    // never send to this web server.
-    const id = decodeURIComponent(location.hash.slice(1));
+    // never send to this web server. "&me" may follow it (isOwnersBrowser).
+    const [rawID, ...flags] = location.hash.slice(1).split("&");
+    const id = decodeURIComponent(rawID);
     if (!/^[a-f0-9]{32}$/.test(id)) {
       showStatus(t("badLink"));
       return;
     }
+    const isOwner = isOwnersBrowser(id, flags);
     try {
       let record = null;
       let found = ENVIRONMENTS[0];
@@ -594,7 +622,7 @@
       const photo = record.fields.photo?.value?.downloadURL?.replace("${f}", "photo.jpg");
       let purchased = null;
       try {
-        purchased = await purchasedMarks(found, Array.isArray(list.items) ? list.items : []);
+        if (!isOwner) purchased = await purchasedMarks(found, Array.isArray(list.items) ? list.items : []);
       } catch (error) {
         console.error(error);   // shown in full rather than not at all
       }
@@ -603,7 +631,7 @@
         list.items = list.items.filter((item) => !purchased.has(item.mark));
         list.hiddenCount = before - list.items.length;
       }
-      render(list, photo, purchased !== null);
+      render(list, photo, purchased !== null, isOwner);
     } catch (error) {
       console.error(error);
       showStatus(t("cantLoadOffline"));
