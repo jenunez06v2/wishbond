@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WishBond — Privacy Policy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/poppins.css">
 <style>
   :root {
     --bg: #FFFFFF;
@@ -79,7 +77,7 @@
   <header>
     <img class="app-icon" alt="WishBond app icon" src="icon.png">
     <h1>WishBond Privacy Policy</h1>
-    <p class="meta">Effective December 20, 2026 · OphirTech · <a href="mailto:support@ophirtech.io">support@ophirtech.io</a></p>
+    <p class="meta">Effective December 23, 2026 · OphirTech · <a href="mailto:support@ophirtech.io">support@ophirtech.io</a></p>
   </header>
 
   <div class="summary">
@@ -91,8 +89,8 @@
     pitch-ins, and Secret Santa, also save small records to
     <strong>WishBond's public iCloud database</strong>, which Apple runs.
     Those records hold only what each feature needs, use scrambled codes in
-    place of phone numbers and email addresses, and most are deleted on their
-    own once they've done their job.
+    place of phone numbers and email addresses, and most are deleted by your
+    app after a set time.
   </div>
 
   <h2>What WishBond stores, and where</h2>
@@ -114,10 +112,11 @@
     <li><strong>Account settings</strong>: your preferences, the number or
     email you use for Let Friends Find You, your friends and the friend
     requests you've sent, people you've blocked, what you've checked off or
-    reserved on others' lists, pitch-ins you follow, and Secret Santas you
-    organize, including each member's name and the number or email their link
-    goes to. These are kept in your private iCloud storage, so all your
-    devices agree, and on each device.</li>
+    reserved on others' lists, pitch-ins you follow, profiles you're handing
+    over, including the number or email of someone who hasn't joined WishBond
+    yet, and Secret Santas you organize, including each member's name and the
+    number or email their link goes to. These are kept in your private iCloud
+    storage, so all your devices agree, and on each device.</li>
   </ul>
   <p>None of this is stored on any server we operate. We don't operate any.
   Apart from what you share with the people you choose, the records described
@@ -171,9 +170,9 @@
     code.</li>
     <li><strong>Hidden from the list's owner by the app.</strong> WishBond
     never looks up what has been purchased, reserved, or pitched in on for
-    your own list, and neither does your list's web page when you open it
-    from WishBond. That secrecy is kept by the app; iCloud itself doesn't
-    lock these records away from you.</li>
+    your own list, and neither does your list's web page once your browser
+    knows the list is yours. That secrecy is kept by the app and the page;
+    iCloud itself doesn't lock these records away from you.</li>
     <li><strong>Who saved it.</strong> iCloud marks each record with an ID for
     the iCloud account that saved it. The ID is unique to WishBond and doesn't
     reveal your name, number, or email. Only that account can change or delete
@@ -185,10 +184,11 @@
   </ul>
   <p>What each feature saves there:</p>
   <ul>
-    <li><strong>Let Friends Find You</strong>: a scrambled code made from your
-    phone number, and one made from your iCloud email if you add it. Nothing
-    else; see “Contacts and Let Friends Find You” below. Deleted when you turn
-    it off in Settings.</li>
+    <li><strong>Let Friends Find You</strong>: two scrambled codes made from
+    your phone number (one from the full number, one from its last 10 digits,
+    for friends on older versions of WishBond), and one made from your iCloud
+    email if you add it. Nothing else; see “Contacts and Let Friends Find You”
+    below. Deleted when you turn it off in Settings.</li>
     <li><strong>Friend requests and lists sent in the app</strong>: sending a
     friend request, accepting one, sending someone a list, asking for an
     update or answering one, and notices about co-owners, shared gift
@@ -197,10 +197,12 @@
     list, checklist or gathering it's about (an invitation to a gathering
     also carries its day and time, never its place; a note to a gathering's
     hosts says what you're bringing, or whether you're coming, instead; a note that a host canceled a gathering, or made you a co-host, carries the host's first name and the gathering's name, and a canceled one its day and time, so it can stay in your Events as canceled; a note about a message you wrote in a gathering carries the gathering's name and the start of the message, up to 100 characters, so it can show in the notification: the message is encrypted on your device with a key only the people on that gathering have, and it's decrypted on theirs; a note that you reacted to someone's message goes to its author alone with your first name, the emoji, the gathering's name and the start of that message, encrypted the same way), the iCloud link to what's being shared (it opens only for the
-    people who were added), and on a friend request your Let Friends Find You
-    code, so the other person can tell who's asking. A hand-over also lists
+    people who were added), and, when you send or accept a friend request or
+    send a list, your Let Friends Find You code, so the other person can tell
+    who it's from. A hand-over also lists
     the people who already have that profile, by first name. Your app deletes
-    each note within 30 days, most of them sooner, once they're answered.</li>
+    each note after 30 days; a friend request or an ask to update goes
+    sooner, once it's answered.</li>
     <li><strong>Purchased</strong>: when you check off a wish on someone
     else's list, a record named from that wish's hidden ID, holding only when
     it was checked off. Others who have the list see it checked off; the
@@ -219,9 +221,9 @@
     pledged, for a pitch-in). That's how the person who received it can
     archive it. Deleted when you undo it, when the wish leaves their list, or
     after 30 days.</li>
-    <li><strong>Pitch-ins</strong>: a pitch-in holds the wish's title and
-    link, the goal, and the first names of the person it's for, whoever
-    started it, and the people invited. Each pledge holds a first name and an
+    <li><strong>Pitch-ins</strong>: a pitch-in holds the wish's title, link
+    and hidden ID, the goal, and the first names of the person it's for,
+    whoever started it, and the people invited. Each pledge holds a first name and an
     amount, each message a first name and its text (an edited message, its
     new text), and each reaction to a message a first name and an emoji;
     WishBond never shows them to the list's owner. Invites and news (“goal met”, “bought”) are notes to
@@ -274,33 +276,37 @@
     not to index it.</li>
     <li>The copy updates as the list changes, while the link is on. The page
     leaves out wishes someone has checked off as purchased, so nobody buys
-    one twice. When you open your own list's link from WishBond, the page
-    shows you everything instead, and your browser remembers that the list is
-    yours, so it never shows you what was bought for you.</li>
+    one twice. Before that, it asks whether the list is yours, to keep your
+    own surprises safe, and your browser remembers the answer; opening your
+    own link from WishBond answers it for you. If the list is yours, the page
+    shows everything and doesn't look up what was purchased.</li>
     <li>Turn the link off from the list's share screen, or delete the
     profile, and the copy is deleted and the link stops working.</li>
   </ul>
 
   <h2>Contacts and Let Friends Find You</h2>
-  <p>When you add a friend, share a list, or pick people for a pitch-in or a
-  Secret Santa, you can let WishBond read your contacts to show which of them
-  are on WishBond. <strong>Your contacts stay on your device.</strong>
+  <p>When you add a friend, share a list, invite people to a pitch-in or a
+  gathering, pick people for a Secret Santa, add a co-owner or hand a profile
+  over, you can let WishBond read your contacts to show which of them are on
+  WishBond. It also uses them to show you which of your contacts a friend
+  request is from. <strong>Your contacts stay on your device.</strong>
   WishBond turns each contact's phone numbers and email addresses into
   scrambled codes (one-way hashes) on your device and asks WishBond's public
   iCloud database which codes exist. The names, numbers, and emails
   themselves are never uploaded or stored.</p>
   <p>Those codes exist only for people who use <strong>Let Friends Find
   You</strong>. When you set up WishBond, it asks for your phone number, or
-  your iCloud email if you have no number, and saves one scrambled code made
+  your iCloud email if you have no number, and saves scrambled codes made
   from it to the public database, so friends who have your number or email
   see you're on WishBond and can send you a friend request. You can add the
   other one in Settings. Before saving it, WishBond asks iCloud whether that
   number or email belongs to your iCloud account, so no one can claim someone
   else's. Your number or email itself is kept only in your own iCloud
-  settings. Like any hash of a phone number or email address, the code could
-  in principle be matched back to it by someone who already has that number
-  or email. Turn Let Friends Find You off in Settings anytime and the codes
-  are deleted.</p>
+  settings. A scrambled code isn't perfect secrecy: there are only so many
+  phone numbers, so someone with the technical skill could work out which
+  number a code was made from. An email address is much harder to work out,
+  unless they already have it. Turn Let Friends Find You off in Settings
+  anytime and the codes are deleted.</p>
   <p>When you invite a contact who isn't on WishBond, WishBond opens a
   ready-to-send text in Messages, or an email, and saves a friend request
   addressed to a scrambled code made from their number or email, so it
@@ -316,11 +322,12 @@
   <h2>Store links and pages</h2>
   <p>Store links you add to wish items are saved as text with the wish. To
   show a picture of the product, WishBond loads the store's page from your
-  device once and keeps the picture on your device. When you paste a link
-  into Add Item, or import a wish list from a link, WishBond reads that page
-  from your device to fill in the name and price. Like any visit to a
-  website, the store sees a request from your device; WishBond sends it
-  nothing about you. Names are tidied up on your device, by Apple's
+  device, and from the device of anyone who opens the list, sometimes more
+  than once, and keeps the picture there. When you paste a link into Add Item
+  or a checklist, change a wish's link, or import a wish list from a link,
+  WishBond reads that page from your device to fill in the name and price.
+  Like any visit to a website, the store sees a request from that device;
+  WishBond sends it nothing about you. Names are tidied up on your device, by Apple's
   on-device model when Apple Intelligence is on.</p>
   <p>When you share a page to WishBond from Safari, WishBond reads that page,
   and on some stores the cart you have open there, on your device, and offers
@@ -370,8 +377,9 @@
 
   <h2>Your controls</h2>
   <ul>
-    <li><strong>Edit or delete</strong> any wish item, profile, or gift
-    checklist you've created, at any time.</li>
+    <li><strong>Edit or delete</strong> any wish item, gift checklist or
+    gathering you've created, or a profile you manage, at any time. You can
+    edit your own profile, too.</li>
     <li><strong>Stop sharing</strong> a list, or remove a person from it, at
     any time from Who Has My List.</li>
     <li><strong>Remove</strong> a list someone shared with you by swiping it in
@@ -385,10 +393,13 @@
     requests you've sent.</li>
     <li><strong>Contacts access</strong> can be turned off anytime in
     Settings → Apps → WishBond.</li>
-    <li><strong>Remove everything</strong> by using Remove Me from WishBond,
-    then deleting the app and WishBond's data in Settings → your name → iCloud
-    → Manage Account Storage. Other records you saved in the public database
-    are deleted on the schedules described above.</li>
+    <li><strong>Remove everything</strong> in this order. First, in WishBond,
+    cancel the pitch-ins and Secret Santas you started, withdraw your pledges,
+    and undo what you've marked on others' lists: only the app that saved
+    those records can delete them. Then use Remove Me from WishBond, delete
+    the app, and delete WishBond's data in Settings → your name → iCloud →
+    Manage Account Storage. Any record your app hadn't deleted by then stays
+    in the public database, as described above.</li>
   </ul>
 
   <h2>Contacting us</h2>
@@ -419,7 +430,7 @@
   <header>
     <img class="app-icon" alt="Ícono de la app WishBond" src="icon.png">
     <h1>Política de privacidad de WishBond</h1>
-    <p class="meta">Vigente desde el 20 de diciembre de 2026 · OphirTech · <a href="mailto:support@ophirtech.io">support@ophirtech.io</a></p>
+    <p class="meta">Vigente desde el 23 de diciembre de 2026 · OphirTech · <a href="mailto:support@ophirtech.io">support@ophirtech.io</a></p>
   </header>
 
   <div class="summary">
@@ -432,8 +443,8 @@
     y el Amigo Secreto, también guardan registros pequeños en la <strong>base
     de datos pública de iCloud de WishBond</strong>, que maneja Apple. Esos
     registros guardan solo lo que cada función necesita, usan códigos cifrados
-    en lugar de números de teléfono y correos, y la mayoría se eliminan solos
-    cuando ya cumplieron su función.
+    en lugar de números de teléfono y correos, y tu app elimina la mayoría
+    después de un tiempo fijo.
   </div>
 
   <h2>Qué guarda WishBond y dónde</h2>
@@ -457,8 +468,10 @@
     número o correo que usas en “Que tus amigos te encuentren”, tus amigos y
     las solicitudes de amistad que enviaste, las personas que bloqueaste, lo
     que marcaste como comprado o reservaste en listas de otros, las colectas
-    que sigues y los Amigos Secretos que organizas, con el nombre de cada
-    participante y el número o correo al que va su enlace. Todo esto se guarda
+    que sigues, los perfiles que estás entregando, con el número o correo de
+    quien todavía no está en WishBond, y los Amigos Secretos que organizas, con
+    el nombre de cada participante y el número o correo al que va su enlace.
+    Todo esto se guarda
     en tu almacenamiento privado de iCloud, para que todos tus dispositivos
     coincidan, y en cada dispositivo.</li>
   </ul>
@@ -518,9 +531,9 @@
     de iCloud o de su código de “Que tus amigos te encuentren”.</li>
     <li><strong>La app los oculta del dueño de la lista.</strong> WishBond
     nunca busca lo que se compró, se reservó o tiene una colecta en tu propia
-    lista, y tampoco la página web de tu lista cuando la abres desde WishBond.
-    Ese secreto lo guarda la app; iCloud en sí no te bloquea el acceso a esos
-    registros.</li>
+    lista, y tampoco la página web de tu lista cuando tu navegador ya sabe que
+    la lista es tuya. Ese secreto lo guardan la app y la página; iCloud en sí
+    no te bloquea el acceso a esos registros.</li>
     <li><strong>Quién lo guardó.</strong> iCloud marca cada registro con un
     identificador de la cuenta de iCloud que lo guardó. Ese identificador es
     exclusivo de WishBond y no revela tu nombre, tu número ni tu correo. Solo
@@ -534,10 +547,12 @@
   </ul>
   <p>Lo que cada función guarda ahí:</p>
   <ul>
-    <li><strong>Que tus amigos te encuentren</strong>: un código cifrado hecho
-    a partir de tu número de teléfono, y otro hecho a partir de tu correo de
-    iCloud si lo agregas. Nada más; consulta la sección de contactos más
-    abajo. Se eliminan cuando lo desactivas en Configuración.</li>
+    <li><strong>Que tus amigos te encuentren</strong>: dos códigos cifrados
+    hechos a partir de tu número de teléfono (uno del número completo y otro de
+    sus últimos 10 dígitos, para los amigos con versiones anteriores de
+    WishBond), y otro hecho a partir de tu correo de iCloud si lo agregas. Nada
+    más; consulta la sección de contactos más abajo. Se eliminan cuando lo
+    desactivas en Configuración.</li>
     <li><strong>Solicitudes de amistad y listas enviadas en la app</strong>:
     cuando envías una solicitud de amistad, aceptas una, le envías una lista a
     alguien, pides una actualización o respondes a un pedido, o hay un aviso
@@ -558,11 +573,13 @@
     lo escribió, con tu primer nombre, el emoji, el nombre del convivio y el
     comienzo de ese mensaje, cifrado de la misma forma), el
     enlace de iCloud a lo que se comparte (solo se abre para las personas que
-    se agregaron) y, en una solicitud de amistad, tu código de “Que tus amigos
-    te encuentren”, para que la otra persona sepa quién se la envía. Una
+    se agregaron) y, cuando envías o aceptas una solicitud de amistad o envías
+    una lista, tu código de “Que tus amigos te encuentren”, para que la otra
+    persona sepa de quién viene. Una
     entrega también nombra, por su primer nombre, a las personas que ya tienen
-    ese perfil. Tu app elimina cada aviso en un plazo de 30 días, y la mayoría
-    antes, cuando ya tienen respuesta.</li>
+    ese perfil. Tu app elimina cada aviso después de 30 días; una solicitud de
+    amistad o un pedido de actualización, antes, cuando ya tiene
+    respuesta.</li>
     <li><strong>Comprado</strong>: cuando marcas como comprado un deseo en la
     lista de otra persona, se guarda un registro con un nombre hecho a partir
     del identificador oculto de ese deseo, que solo dice cuándo se marcó. Los
@@ -583,9 +600,9 @@
     de quien lo dio (todos los que cooperaron, si fue una colecta). Así la
     persona que lo recibió puede archivarlo. Se elimina cuando lo deshaces,
     cuando el deseo sale de su lista o después de 30 días.</li>
-    <li><strong>Colectas</strong>: una colecta guarda el título y el enlace
-    del deseo, la meta y los primeros nombres de la persona a quien va el
-    regalo, de quien la inició y de las personas invitadas. Cada aporte guarda
+    <li><strong>Colectas</strong>: una colecta guarda el título, el enlace y
+    el identificador oculto del deseo, la meta y los primeros nombres de la
+    persona a quien va el regalo, de quien la inició y de las personas invitadas. Cada aporte guarda
     un primer nombre y una cantidad, cada mensaje un primer nombre y su
     texto (un mensaje editado, su texto nuevo), y cada reacción a un mensaje
     un primer nombre y un emoji; WishBond nunca se los muestra al dueño de la
@@ -648,19 +665,22 @@
     indexen.</li>
     <li>La copia se actualiza cuando la lista cambia, mientras el enlace esté
     activado. La página no muestra los deseos que alguien marcó como
-    comprados, para que nadie compre lo mismo dos veces. Cuando abres el
-    enlace de tu propia lista desde WishBond, la página te muestra todo, y tu
-    navegador recuerda que la lista es tuya, para que nunca te muestre lo que
-    te compraron.</li>
+    comprados, para que nadie compre lo mismo dos veces. Antes de eso,
+    pregunta si la lista es tuya, para cuidar tus propias sorpresas, y tu
+    navegador recuerda la respuesta; si abres tu propio enlace desde WishBond,
+    la respuesta ya va incluida. Si la lista es tuya, la página muestra todo y
+    no busca qué se compró.</li>
     <li>Desactiva el enlace desde la pantalla de compartir de la lista, o
     elimina el perfil, y la copia se elimina y el enlace deja de
     funcionar.</li>
   </ul>
 
   <h2>Contactos y Que tus amigos te encuentren</h2>
-  <p>Cuando agregas a un amigo, compartes una lista o eliges personas para
-  una colecta o un Amigo Secreto, puedes dejar que WishBond lea tus contactos
-  para mostrar cuáles ya están en WishBond. <strong>Tus contactos se quedan
+  <p>Cuando agregas a un amigo, compartes una lista, invitas a personas a una
+  colecta o un convivio, las eliges para un Amigo Secreto, agregas a un
+  coadministrador o entregas un perfil, puedes dejar que WishBond lea tus
+  contactos para mostrar cuáles ya están en WishBond. También los usa para
+  mostrarte de cuál de tus contactos es una solicitud de amistad. <strong>Tus contactos se quedan
   en tu dispositivo.</strong> WishBond convierte los números de teléfono y
   correos de cada contacto en códigos cifrados (hashes de un solo sentido) en
   tu dispositivo y le pregunta a la base de datos pública de iCloud de
@@ -669,16 +689,18 @@
   <p>Esos códigos solo existen para las personas que usan <strong>Que tus
   amigos te encuentren</strong>. Cuando configuras WishBond, te pide tu
   número de teléfono, o tu correo de iCloud si no tienes número, y guarda en
-  la base de datos pública un código cifrado hecho a partir de él, para que
+  la base de datos pública códigos cifrados hechos a partir de él, para que
   los amigos que tienen tu número o tu correo vean que estás en WishBond y
   puedan enviarte una solicitud de amistad. Puedes agregar el otro en
   Configuración. Antes de guardarlo, WishBond le pregunta a iCloud si ese
   número o correo pertenece a tu cuenta de iCloud, para que nadie pueda usar
   el de otra persona. Tu número o correo en sí se guarda solo en tu propia
-  configuración de iCloud. Como cualquier hash de un número de teléfono o de
-  un correo, en principio alguien que ya tiene ese número o correo podría
-  relacionar el código con él. Desactiva “Que tus amigos te encuentren” en
-  Configuración cuando quieras y los códigos se eliminan.</p>
+  configuración de iCloud. Un código cifrado no es un secreto perfecto: la
+  cantidad de números de teléfono es limitada, así que alguien con los
+  conocimientos técnicos podría averiguar de qué número se hizo un código. Un
+  correo es mucho más difícil de averiguar, a menos que ya lo tenga. Desactiva
+  “Que tus amigos te encuentren” en Configuración cuando quieras y los códigos
+  se eliminan.</p>
   <p>Cuando invitas a un contacto que no está en WishBond, WishBond abre en
   Mensajes un mensaje listo para enviar, o un correo, y guarda una solicitud
   de amistad dirigida a un código cifrado hecho a partir de su número o su
@@ -696,12 +718,13 @@
   <h2>Enlaces y páginas de tiendas</h2>
   <p>Los enlaces a tiendas que agregas a tus deseos se guardan como texto con
   el deseo. Para mostrar una foto del producto, WishBond carga la página de
-  la tienda desde tu dispositivo una vez y guarda la foto en tu dispositivo.
-  Cuando pegas un enlace en Agregar artículo, o importas una lista de deseos
-  desde un enlace, WishBond lee esa página desde tu dispositivo para
-  completar el nombre y el precio. Como en cualquier visita a un sitio web,
-  la tienda recibe una solicitud desde tu dispositivo; WishBond no le envía
-  nada sobre ti. Los nombres se ajustan en tu dispositivo, con el modelo de
+  la tienda desde tu dispositivo, y desde el de cualquiera que abra la lista,
+  a veces más de una vez, y guarda la foto ahí. Cuando pegas un enlace en
+  Agregar artículo o en una lista de regalos, cambias el enlace de un deseo o
+  importas una lista de deseos desde un enlace, WishBond lee esa página desde
+  tu dispositivo para completar el nombre y el precio. Como en cualquier
+  visita a un sitio web, la tienda recibe una solicitud desde ese dispositivo;
+  WishBond no le envía nada sobre ti. Los nombres se ajustan en tu dispositivo, con el modelo de
   Apple en el dispositivo cuando Apple Intelligence está activado.</p>
   <p>Cuando compartes una página con WishBond desde Safari, WishBond lee esa
   página, y en algunas tiendas el carrito que tienes abierto ahí, en tu
@@ -755,8 +778,9 @@
 
   <h2>Lo que tú controlas</h2>
   <ul>
-    <li><strong>Editar o eliminar</strong> cualquier deseo, perfil o lista de
-    regalos que hayas creado, en cualquier momento.</li>
+    <li><strong>Editar o eliminar</strong> cualquier deseo, lista de regalos
+    o convivio que hayas creado, o un perfil que administras, en cualquier
+    momento. También puedes editar tu propio perfil.</li>
     <li><strong>Dejar de compartir</strong> una lista, o quitar a una persona,
     en cualquier momento desde Quién tiene mi lista.</li>
     <li><strong>Quitar</strong> una lista que alguien compartió contigo
@@ -773,11 +797,14 @@
     amistad que enviaste.</li>
     <li><strong>El acceso a Contactos</strong> se puede desactivar cuando
     quieras en Configuración → Apps → WishBond.</li>
-    <li><strong>Quitar todo</strong> usando Quitarme de WishBond, y luego
-    eliminando la app y los datos de WishBond en Configuración → tu nombre →
-    iCloud → Administrar almacenamiento de la cuenta. Los demás registros que
-    guardaste en la base de datos pública se eliminan en los plazos descritos
-    arriba.</li>
+    <li><strong>Quitar todo</strong>, en este orden. Primero, en WishBond,
+    cancela las colectas y los Amigos Secretos que iniciaste, retira tus
+    aportes y deshaz lo que marcaste en listas de otros: solo la app que
+    guardó esos registros puede eliminarlos. Luego usa Quitarme de WishBond,
+    elimina la app y elimina los datos de WishBond en Configuración → tu
+    nombre → iCloud → Administrar almacenamiento de la cuenta. Los registros
+    que tu app no haya eliminado para entonces se quedan en la base de datos
+    pública, como se describe arriba.</li>
   </ul>
 
   <h2>Cómo contactarnos</h2>

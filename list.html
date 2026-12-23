@@ -10,9 +10,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>WishBond — Wish List</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/poppins.css">
 <style>
   /* Light only, laid out like the app's profile page (build 18). */
   :root {
@@ -67,7 +65,7 @@
     color: var(--muted); font-size: .85rem; margin: .8rem 0 1rem;
   }
   .meta.single { justify-content: center; }
-  .meta[hidden] + .card { margin-top: 1rem; }
+  .meta[hidden] ~ .card, .meta[hidden] ~ .purchased-note { margin-top: 1rem; }
   .meta span { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
   .meta svg { font-size: 1.1rem; }
 
@@ -116,6 +114,19 @@
   .open { color: var(--brand); opacity: .7; font-size: 1.6rem; display: flex; }
   .empty { color: var(--muted); text-align: center; padding: 1.4rem 0 1.2rem; font-size: .95rem; }
   .purchased-note { color: var(--muted); font-size: .8rem; text-align: center; margin: -.4rem 0 1rem; }
+  .purchased-note a { color: var(--brand); white-space: nowrap; }
+
+  /* "Is this your own list?", before any wish shows. */
+  .ask { text-align: center; padding: 1.3rem 1.2rem 1.2rem; }
+  .ask h2 { font-size: 1.2rem; margin-bottom: .2rem; }
+  .ask p { color: var(--muted); font-size: .9rem; }
+  .ask button {
+    display: block; width: 100%; margin-top: .7rem; padding: .75rem 1rem;
+    font: inherit; font-weight: 600; cursor: pointer; overflow-wrap: anywhere;
+    border-radius: 999px; border: 1.5px solid var(--brand);
+    background: none; color: var(--brand);
+  }
+  .ask p + button { margin-top: 1rem; background: var(--brand); color: #FFFFFF; }
 
   /* Notes and More Details. */
   h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: .4rem; }
@@ -154,6 +165,7 @@
 </div>
 <main>
   <p class="status" id="status" data-i18n="loading">Loading the wish list…</p>
+  <noscript><style>#status { display: none; }</style><p class="status">This page needs JavaScript. Turn it on in your browser's settings.<br>Esta página necesita JavaScript. Actívalo en la configuración de tu navegador.</p></noscript>
 
   <div id="list" hidden>
     <header>
@@ -163,10 +175,16 @@
       <span id="birthday" hidden></span>
       <span id="updated" hidden></span>
     </div>
-    <p class="purchased-note" id="purchased-note" data-i18n="purchasedNote" hidden>This list doesn't show anything already purchased.</p>
-    <p class="purchased-note" id="owner-note" data-i18n="ownerNote" hidden>This is your whole list. Friends don't see what's already been purchased.</p>
+    <section class="card ask" id="ask" hidden>
+      <h2 data-i18n="askTitle">Is this your own list?</h2>
+      <p data-i18n="askWhy">We ask so nobody spoils their own surprise.</p>
+      <button type="button" id="ask-no"></button>
+      <button type="button" id="ask-yes" data-i18n="askYes">Yes, it's mine</button>
+    </section>
+    <p class="purchased-note" id="purchased-note" hidden><span></span> <a href="#" data-i18n="changeToMine">Is this your own list?</a></p>
+    <p class="purchased-note" id="owner-note" hidden><span data-i18n="ownerNote">This is your whole list. Friends don't see what's already been purchased.</span> <a href="#" data-i18n="changeToTheirs">Not your list?</a></p>
     <p class="purchased-note" id="affiliate-note" data-i18n="affiliateNote" hidden>WishBond may earn a commission from purchases made through store links. As an Amazon Associate, WishBond earns from qualifying purchases.</p>
-    <section class="card" id="wishes">
+    <section class="card" id="wishes" hidden>
       <div class="chips" id="chips" role="group" aria-label="Show" data-i18n-label="show"></div>
       <ul id="items"></ul>
     </section>
@@ -226,7 +244,17 @@
       pageTitle: "WishBond — Wish List",
       listTitle: (name) => `${name}'s Wish List — WishBond`,
       loading: "Loading the wish list…",
-      purchasedNote: "This list doesn't show anything already purchased.",
+      askTitle: "Is this your own list?",
+      askWhy: "We ask so nobody spoils their own surprise.",
+      askNo: (name) => name ? `No, it's ${name}'s` : "No",
+      askYes: "Yes, it's mine",
+      changeToMine: "Is this your own list?",
+      changeToTheirs: "Not your list?",
+      // These two never change with what's on the list: a note that did
+      // would give it away. The second also covers a reservation or a
+      // pitch-in, which this page can't look up.
+      purchasedNote: "This list doesn't show anything already purchased. Reserved wishes and pitch-ins aren't marked here, so ask the others before you buy.",
+      uncheckedNote: "This page couldn't check what's already been purchased, so ask the others before you buy.",
       ownerNote: "This is your whole list. Friends don't see what's already been purchased.",
       affiliateNote: "WishBond may earn a commission from purchases made through store links. As an Amazon Associate, WishBond earns from qualifying purchases.",
       show: "Show",
@@ -244,6 +272,7 @@
       updatedMonths: (n) => `Updated ${n} months ago`,
       updatedYear: "Updated over a year ago",
       allPurchased: "Everything on this list has been purchased.",
+      herePurchased: "Everything here has been purchased.",
       noWishes: "No wishes on this list yet.",
       nothingIn: (category) => `Nothing in ${category} yet.`,
       badLink: "This link doesn't look right. Ask whoever sent it for a new one.",
@@ -256,7 +285,14 @@
       pageTitle: "WishBond — Lista de deseos",
       listTitle: (name) => `Lista de deseos de ${name} — WishBond`,
       loading: "Cargando la lista de deseos…",
-      purchasedNote: "Esta lista no muestra lo que ya se compró.",
+      askTitle: "¿Es tu propia lista?",
+      askWhy: "Preguntamos para que nadie arruine su propia sorpresa.",
+      askNo: (name) => name ? `No, es de ${name}` : "No",
+      askYes: "Sí, es mía",
+      changeToMine: "¿Es tu propia lista?",
+      changeToTheirs: "¿No es tu lista?",
+      purchasedNote: "Esta lista no muestra lo que ya se compró. Lo reservado y las colectas no se marcan aquí, así que pregúntales a los demás antes de comprar.",
+      uncheckedNote: "Esta página no pudo revisar qué ya se compró, así que pregúntales a los demás antes de comprar.",
       ownerNote: "Esta es tu lista completa. Tus amigos no ven lo que ya se compró.",
       affiliateNote: "WishBond puede ganar una comisión por las compras hechas a través de los enlaces a tiendas. Como Afiliado de Amazon, WishBond gana por las compras que califican.",
       show: "Mostrar",
@@ -274,6 +310,7 @@
       updatedMonths: (n) => `Actualizada hace ${n} meses`,
       updatedYear: "Actualizada hace más de un año",
       allPurchased: "Ya se compró todo lo de esta lista.",
+      herePurchased: "Todo lo de aquí ya está comprado.",
       noWishes: "Aún no hay deseos en esta lista.",
       nothingIn: (category) => `Aún no hay nada en “${category}”.`,
       badLink: "Este enlace no parece correcto. Pídele uno nuevo a quien te lo envió.",
@@ -413,6 +450,8 @@
     } else if (category) {
       const sticker = el("span", "sticker");
       sticker.style.setProperty("--tone", category.tone);
+      sticker.setAttribute("role", "img");
+      sticker.setAttribute("aria-label", category.title);
       sticker.append(icon(category.icon));
       thumb.append(sticker);
     }
@@ -435,9 +474,9 @@
     return li;
   }
 
-  // `hidesPurchased`: purchased wishes were looked up and left out (build 20).
-  // `isOwner`: the list's owner is looking, and sees everything (build 29).
-  function render(list, photoURL, hidesPurchased, isOwner) {
+  // Whose list this is: photo, name, birthday. Shown before the question,
+  // so whoever opened the link knows which list it's asking about.
+  function renderHeader(list, photoURL) {
     document.title = t("listTitle", list.name);
     $("name").textContent = list.name;
 
@@ -471,14 +510,30 @@
     if (!match || !updated) $("meta").classList.add("single");
     if (!match && !updated) $("meta").hidden = true;
 
-    const items = Array.isArray(list.items) ? list.items : [];
-    $("purchased-note").hidden = !hidesPurchased;
+    $("status").hidden = true;
+    $("list").hidden = false;
+  }
+
+  // The wishes, notes and More Details.
+  // `purchased`: names of the marks found (build 20), whose wishes are left
+  // out; null when they weren't or couldn't be looked up.
+  // `isOwner`: the list's owner is looking, and sees everything (build 29).
+  function renderWishes(list, purchased, isOwner) {
+    const everything = Array.isArray(list.items) ? list.items : [];
+    const isPurchased = (item) => !!purchased && purchased.has(item.mark);
+    const items = everything.filter((item) => !isPurchased(item));
+    const hidden = everything.filter(isPurchased);
+    if (!isOwner && everything.length) {
+      $("purchased-note").firstElementChild.textContent = t(purchased ? "purchasedNote" : "uncheckedNote");
+      $("purchased-note").hidden = false;
+    }
     $("owner-note").hidden = !isOwner;
     $("affiliate-note").hidden = !(AMAZON_TAG || SKIMLINKS_ID);
     const mustHaves = items.filter((item) => item.mustHave);
-    // All goes Would Love, Would Like, Don't Need, like the app (build 26);
-    // the sort is stable, so each keeps its own order.
-    const rest = items.filter((item) => !item.mustHave)
+    // All goes Would Love, Would Like, Don't Need, newest first in each,
+    // like the app (build 26). The app sends the oldest first, so they're
+    // turned around here, on the page only; the sort is stable.
+    const rest = items.filter((item) => !item.mustHave).reverse()
       .sort((a, b) => (a.category ?? 99) - (b.category ?? 99));
 
     // Opens on All, like the app (build 25).
@@ -490,11 +545,13 @@
       }
       const shown = rest.filter((item) => selected.raw === null || item.category === selected.raw);
       const ul = $("items");
-      ul.replaceChildren(...mustHaves.map(itemRow), ...shown.map(itemRow));
+      ul.textContent = "";
+      ul.append(...mustHaves.map(itemRow), ...shown.map(itemRow));
       if (shown.length === 0 && mustHaves.length === 0) {
-        const text = items.length === 0
-          ? (hidesPurchased && list.hiddenCount > 0 ? t("allPurchased") : t("noWishes"))
-          : t("nothingIn", selected.title);
+        const isAll = selected === ALL;
+        const bought = hidden.some((item) => isAll || item.category === selected.raw);
+        const text = bought ? t(isAll ? "allPurchased" : "herePurchased")
+          : everything.length === 0 ? t("noWishes") : t("nothingIn", selected.title);
         ul.append(el("li", "empty", text));
       }
     };
@@ -527,9 +584,7 @@
       }
       $("details-card").hidden = false;
     }
-
-    $("status").hidden = true;
-    $("list").hidden = false;
+    $("wishes").hidden = false;
   }
 
   async function lookupRecords(environment, names, desiredKeys) {
@@ -552,7 +607,7 @@
   // twice. Each wish carries the name of its PurchaseMark (the app's
   // PurchaseKey); a mark that's there means someone checked it off. Returns
   // the names found, or null when the check couldn't be made (then nothing
-  // is hidden and the page doesn't say it hides anything).
+  // is hidden, and the page says it couldn't check).
   async function purchasedMarks(environment, items) {
     const names = items.map((item) => item.mark).filter((mark) => /^[a-f0-9]{64}$/.test(mark || ""));
     if (names.length === 0) return null;
@@ -567,38 +622,58 @@
     return found;
   }
 
-  // The list's owner sees everything (build 29, owner: "i rather prevent
-  // duplicates than prevent me from seeing my own items"). Every list hides
-  // what's been purchased, the owner's own too, so the app opens the owner's
-  // own list as list.html#<id>&me. This browser is then remembered as the
-  // owner's for that list, so a later visit from a text or an email shows
-  // everything too. "&me" comes out of the address bar at once, so a link
-  // copied from here is the plain one. For the owner, purchases are never
-  // looked up at all.
-  function isOwnersBrowser(id, flags) {
-    const key = `wishbond.owner.${id}`;
-    let isOwner = flags.includes("me");
+  // Who's looking (build 29, and the question since 1.0.1). Friends don't see
+  // what's been purchased; the list's owner sees everything, purchased or
+  // not, with nothing looked up (owner: "i rather prevent duplicates than
+  // prevent me from seeing my own items"). A plain link can be opened by
+  // either, and the owner would see which wishes are missing, so a browser
+  // that doesn't know yet asks first, every time, whatever was or wasn't
+  // bought: asking only then would be the answer.
+  //   list.html#<id>      the link friends get; asks once and remembers
+  //   list.html#<id>&me   the app's My Web Link: the owner, no question
+  //   list.html#<id>&ask  asks again (the notes' "Not your list?")
+  // What follows the ID comes out of the address bar at once, so a link
+  // copied from here is always the plain one.
+  const viewerKey = (id) => `wishbond.owner.${id}`;   // "1" the owner, "0" someone else
+
+  function rememberViewer(id, isOwner) {
+    try { localStorage.setItem(viewerKey(id), isOwner ? "1" : "0"); }
+    catch (error) { /* Storage refused (private browsing): this visit only. */ }
+  }
+
+  // true for the owner, false for someone else, null when it isn't known yet.
+  function knownViewer(id, flags) {
+    if (flags.includes("me")) { rememberViewer(id, true); return true; }
     try {
-      if (isOwner) localStorage.setItem(key, "1");
-      else isOwner = localStorage.getItem(key) === "1";
-    } catch (error) {
-      // Storage refused (private browsing): this visit only.
-    }
-    if (flags.length) history.replaceState(null, "", `${location.pathname}${location.search}#${id}`);
-    return isOwner;
+      if (flags.includes("ask")) localStorage.removeItem(viewerKey(id));
+      const stored = localStorage.getItem(viewerKey(id));
+      return stored === "1" ? true : stored === "0" ? false : null;
+    } catch (error) { return null; }
+  }
+
+  // Asks, and answers true when it's their own list.
+  function askViewer(name) {
+    $("ask-no").textContent = t("askNo", name);
+    $("ask").hidden = false;
+    return new Promise((resolve) => {
+      const answer = (isOwner) => () => { $("ask").hidden = true; resolve(isOwner); };
+      $("ask-no").onclick = answer(false);
+      $("ask-yes").onclick = answer(true);
+    });
   }
 
   async function load() {
     // The list ID rides in the URL fragment (list.html#<id>), which browsers
-    // never send to this web server. "&me" may follow it (isOwnersBrowser).
-    const [rawID, ...flags] = location.hash.slice(1).split("&");
-    const id = decodeURIComponent(rawID);
+    // never send to this web server. A flag may follow it (knownViewer).
+    const [id, ...flags] = location.hash.slice(1).split("&");
     if (!/^[a-f0-9]{32}$/.test(id)) {
       showStatus(t("badLink"));
       return;
     }
-    const isOwner = isOwnersBrowser(id, flags);
     try {
+      let isOwner = knownViewer(id, flags);
+      if (flags.length) history.replaceState(null, "", `${location.pathname}${location.search}#${id}`);
+      for (const link of document.querySelectorAll(".purchased-note a")) link.href = `#${id}&ask`;
       let record = null;
       let found = ENVIRONMENTS[0];
       for (const environment of ENVIRONMENTS) {
@@ -619,19 +694,20 @@
         return;
       }
       // CloudKit asset URLs carry a ${f} placeholder for a file name.
-      const photo = record.fields.photo?.value?.downloadURL?.replace("${f}", "photo.jpg");
+      renderHeader(list, record.fields.photo?.value?.downloadURL?.replace("${f}", "photo.jpg"));
+      const items = Array.isArray(list.items) ? list.items : [];
+      // With no wishes there's nothing to leave out, so nothing to ask.
+      if (isOwner === null && items.length > 0) {
+        isOwner = await askViewer(list.name);
+        rememberViewer(id, isOwner);
+      }
       let purchased = null;
       try {
-        if (!isOwner) purchased = await purchasedMarks(found, Array.isArray(list.items) ? list.items : []);
+        if (!isOwner) purchased = await purchasedMarks(found, items);
       } catch (error) {
-        console.error(error);   // shown in full rather than not at all
+        console.error(error);   // shown in full, with a note, rather than not at all
       }
-      if (purchased) {
-        const before = list.items.length;
-        list.items = list.items.filter((item) => !purchased.has(item.mark));
-        list.hiddenCount = before - list.items.length;
-      }
-      render(list, photo, purchased !== null, isOwner);
+      renderWishes(list, purchased, isOwner === true);
     } catch (error) {
       console.error(error);
       showStatus(t("cantLoadOffline"));
@@ -640,6 +716,16 @@
 
   window.addEventListener("hashchange", () => location.reload());
   load();
+  window.pageStarted = true;
+</script>
+<script>
+  // A browser too old for the script above skips all of it, and the page
+  // said "Loading" forever. Only old JavaScript in here, or this is skipped too.
+  if (!window.pageStarted) {
+    document.getElementById("status").innerHTML = /^es/i.test(navigator.language || "")
+      ? "Esta página necesita un navegador más reciente. Abre el enlace en otro teléfono o computadora."
+      : "This page needs a newer browser. Open the link on another phone or computer.";
+  }
 </script>
 </body>
 </html>

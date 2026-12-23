@@ -9,9 +9,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>WishBond — Secret Santa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/poppins.css">
 <style>
   :root {
     --bg: #FFFFFF;
@@ -107,6 +105,7 @@
 <body>
 <main>
   <p class="status" id="status" data-i18n="opening">Opening your Secret Santa…</p>
+  <noscript><style>#status { display: none; }</style><p class="status">This page needs JavaScript. Turn it on in your browser's settings.<br>Esta página necesita JavaScript. Actívalo en la configuración de tu navegador.</p></noscript>
 
   <div id="match" hidden>
     <div class="hero">
@@ -118,12 +117,13 @@
       <div class="chips" id="chips"></div>
       <a class="button" id="list-link" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
       <p class="secret" id="no-list" hidden></p>
-      <p class="secret" data-i18n="keepSecret">Keep this link to yourself. It only shows your match.</p>
+      <p class="secret" id="keep-secret" data-i18n="keepSecret">Keep this link to yourself. It only shows your match.</p>
     </div>
 
     <section id="reveal" hidden>
       <h2 data-i18n="whoHadWhom">Who had whom</h2>
       <ul id="reveal-list"></ul>
+      <p class="muted" id="reveal-failed" data-i18n="cantLoadReveal" hidden>Couldn't load who had whom. Try again in a moment.</p>
     </section>
 
     <section>
@@ -187,7 +187,9 @@
       exchangeOn: (day) => `Exchange on ${day}.`,
       revealedOn: (day) => `Who had whom is revealed on ${day}.`,
       organizedBy: (name) => `Organized by ${name}.`,
-      cantOpen: "Couldn't open your Secret Santa. Check your connection and try again.",
+      cantOpen: "Couldn't open your Secret Santa. Check your connection and try again in a moment.",
+      cantFindList: (name) => `Couldn't check for ${name}'s wish list. Try again in a moment.`,
+      cantLoadReveal: "Couldn't load who had whom. Try again in a moment.",
     },
     es: {
       pageTitle: "WishBond — Amigo Secreto",
@@ -212,7 +214,9 @@
       exchangeOn: (day) => `Intercambio el ${day}.`,
       revealedOn: (day) => `A quién le tocó quién se revela el ${day}.`,
       organizedBy: (name) => `Organizado por ${name}.`,
-      cantOpen: "No se pudo abrir tu Amigo Secreto. Revisa tu conexión e inténtalo de nuevo.",
+      cantOpen: "No se pudo abrir tu Amigo Secreto. Revisa tu conexión e inténtalo de nuevo en un momento.",
+      cantFindList: (name) => `No se pudo buscar la lista de deseos de ${name}. Inténtalo de nuevo en un momento.`,
+      cantLoadReveal: "No se pudo cargar a quién le tocó quién. Inténtalo de nuevo en un momento.",
     },
   };
   function t(key, ...args) {
@@ -256,10 +260,20 @@
     return (await response.json()).records ?? [];
   }
 
+  // What a record holds, or null when there's no such record. Anything else
+  // that goes wrong throws: iCloud being busy isn't the link being gone.
   async function payload(environment, name) {
     const [record] = await lookup(environment, [name], ["payload"]);
-    if (!record || record.serverErrorCode) return null;
-    try { return JSON.parse(record.fields.payload.value); } catch { return null; }
+    if (!record || record.serverErrorCode === "NOT_FOUND") return null;
+    if (record.serverErrorCode) throw new Error(record.serverErrorCode);
+    return JSON.parse(record.fields.payload.value);
+  }
+
+  // For what goes around the match (their list, their photo, who had whom):
+  // one that can't be read never takes the match away. Undefined when it
+  // failed, so the page can say so.
+  async function extra(work) {
+    try { return await work(); } catch (error) { console.error(error); return undefined; }
   }
 
   function day(value) {
@@ -280,13 +294,16 @@
   async function load() {
     // The token rides in the URL fragment (santa.html#<token>), which
     // browsers never send to this web server.
-    const token = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    const token = location.hash.slice(1).toLowerCase();
     if (!/^[a-f0-9]{32}$/.test(token)) {
       showStatus(t("badLink"));
       return;
     }
     $("open-app").href = `wishbond://santa/${token}`;
-    $("open-app").hidden = !/iPhone|iPad/.test(navigator.userAgent);
+    // An iPad's Safari says it's a Mac; a Mac has no touch screen.
+    const isAppleMobile = /iPhone|iPad/.test(navigator.userAgent)
+      || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    $("open-app").hidden = !isAppleMobile;
 
     try {
       let environment = null, assignment = null;
@@ -343,13 +360,14 @@
       // Their list: their Santa list (someone the organizer manages), the
       // web copy named on the exchange, or one they attached.
       let listID = listFor(receiver);
+      let attached = null;
       if (!listID) {
-        const attached = await payload(environment, await hashName("list", exchange.id, receiver.id));
+        attached = await extra(async () => payload(environment, await hashName("list", exchange.id, receiver.id)));
         listID = attached?.webListID;
       }
       if (listID) {
-        const [listRecord] = await lookup(environment, [listID], ["photo"]);
-        const photo = listRecord?.fields?.photo?.value?.downloadURL?.replace("${f}", "photo.jpg");
+        const found = await extra(() => lookup(environment, [listID], ["photo"]));
+        const photo = found?.[0]?.fields?.photo?.value?.downloadURL?.replace("${f}", "photo.jpg");
         if (photo) {
           $("photo").src = photo;
           $("photo").alt = receiver.name;
@@ -360,14 +378,16 @@
         $("list-link").textContent = t("seeList", receiver.name);
         $("list-link").hidden = false;
       } else {
-        $("no-list").textContent = t("noList", receiver.name);
+        $("no-list").textContent = t(attached === undefined ? "cantFindList" : "noList", receiver.name);
         $("no-list").hidden = false;
       }
 
-      // Everyone, linked to their list when there is one.
+      // Everyone, linked to their list when there is one. Never the reader's
+      // own name: their list leaves out what's been purchased, so it would
+      // show them what they're getting.
       (exchange.members || []).forEach((m, index) => {
         if (index > 0) $("members").append(", ");
-        const id = listFor(m);
+        const id = m.id === giver.id ? null : listFor(m);
         if (id) {
           const a = el("a", null, m.name);
           a.href = `list.html#${id}`;
@@ -391,7 +411,7 @@
 
       // After the day (when the rules say so): who had whom.
       if (exchange.rules?.revealAfterExchange && revealDay && new Date() >= revealDay) {
-        const reveal = await payload(environment, await hashName("reveal", exchange.id));
+        const reveal = await extra(async () => payload(environment, await hashName("reveal", exchange.id)));
         for (const match of reveal?.matches || []) {
           const li = el("li");
           li.append(el("span", null, member(match.giverID)?.name ?? "?"),
@@ -399,7 +419,11 @@
                     el("span", null, member(match.receiverID)?.name ?? "?"));
           $("reveal-list").append(li);
         }
-        $("reveal").hidden = !(reveal?.matches?.length);
+        const shows = !!reveal?.matches?.length;
+        $("reveal-failed").hidden = reveal !== undefined;
+        $("reveal").hidden = !shows && reveal !== undefined;
+        // "It only shows your match" isn't true any more.
+        $("keep-secret").hidden = shows;
       }
 
       $("status").hidden = true;
@@ -412,6 +436,16 @@
 
   window.addEventListener("hashchange", () => location.reload());
   load();
+  window.pageStarted = true;
+</script>
+<script>
+  // A browser too old for the script above skips all of it, and the page
+  // said "Opening…" forever. Only old JavaScript in here, or this is skipped too.
+  if (!window.pageStarted) {
+    document.getElementById("status").innerHTML = /^es/i.test(navigator.language || "")
+      ? "Esta página necesita un navegador más reciente. Abre el enlace en otro teléfono o computadora."
+      : "This page needs a newer browser. Open the link on another phone or computer.";
+  }
 </script>
 </body>
 </html>

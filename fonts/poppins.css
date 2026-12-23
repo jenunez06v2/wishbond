@@ -1,0 +1,8 @@
+/* Poppins for the WishBond web pages, from this site rather than Google's, so
+   opening a link tells nobody else about it. Made from the app's own files
+   (Gift_It_2026/Fonts/Poppins), cut down to the letters of European
+   languages; anything else falls back to the device's font.
+   SIL Open Font License: see OFL.txt. */
+@font-face { font-family: "Poppins"; font-weight: 400; font-style: normal; font-display: swap; src: url("poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; font-display: swap; src: url("poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; font-display: swap; src: url("poppins-700.woff2") format("woff2"); }
